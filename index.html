@@ -37,7 +37,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .purse small{display:block;font-size:13px;color:var(--mid)}
 </style>
 <header class="top">
-  <div><h1>시시포스의 돌</h1><div class="sub">밀어 올리고, 굴러 떨어지고, 다시 민다.</div></div>
+  <div><h1>시시포스의 돌<small class="hardB" id="hardB" hidden>어려움</small></h1><div class="sub">밀어 올리고, 굴러 떨어지고, 다시 민다.</div></div>
   <div class="meta"><button data-open="achm">업적 <span id="achN" class="num"></span><i class="dot" id="achDot" hidden></i></button><button data-open="album">엽서첩 <span id="pcN" class="num"></span><i class="dot" id="pcDot" hidden></i></button><button data-open="guide">안내</button></div>
   <div class="purse"><b class="num">₯ <span id="money">0</span></b><small class="num" id="rate">초당 +0</small></div>
 </header>
@@ -57,6 +57,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .hud .mtl{justify-content:flex-start;align-items:baseline;gap:8px}.hud .mtl b{margin:0;font-family:"Nanum Myeongjo",serif;font-size:18px;font-weight:800}.hud .mtl small{color:var(--mid);font-size:12px}
 .hud .wxl{justify-content:flex-start;align-items:baseline;flex-wrap:wrap;column-gap:8px}.hud .wxl b{margin-left:0}.hud .wxl small{color:var(--mid);font-size:12px}
 .track{position:relative;height:10px;border:1.5px solid var(--ink);background:var(--bg)}
+.hardB{font-size:.45em;font-weight:700;letter-spacing:.08em;border:1.5px solid currentColor;padding:1px 6px;margin-left:8px;vertical-align:middle;border-radius:3px}
 .track i{position:absolute;inset:0;background:var(--ink);transform-origin:0 50%;transform:scaleX(0);transition:transform .15s linear}
 .track .cp{position:absolute;top:-4px;bottom:-4px;width:1.5px;background:var(--mid)}
 .low .track{animation:blink .5s steps(2) infinite}
@@ -88,7 +89,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
       <div class="ev" id="ev" hidden><b id="evN"></b><p id="evD"></p><div class="track"><i id="evB"></i></div><button id="evBtn" hidden></button></div>
       <div class="st" id="st">꾹 눌러서 돌을 밀어라</div>
     </div>
-    <button class="pushb" id="push">밀기 <small>꾹 누르기 · 스페이스, ↑, W</small></button>
+    <button class="pushb" id="push"><span id="pushL">밀기</span> <small id="pushS">꾹 누르기 · 스페이스, ↑, W</small></button>
     <span class="probe" id="pm"></span>
   </section>
 
@@ -149,7 +150,7 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
     </div>
     <div class="pane" id="p-rock" hidden>
       <dl class="stats" id="rockStats"></dl>
-      <div class="tog"><button id="tAuto"></button><button id="tSnd"></button><button id="tBgm"></button><label class="vol" for="vol">음량 <input type="range" id="vol" min="0" max="100" step="5"><span id="volT" class="num"></span></label></div>
+      <div class="tog"><button id="tAuto"></button><button id="tSpec"></button><button id="tSnd"></button><button id="tBgm"></button><label class="vol" for="vol">음량 <input type="range" id="vol" min="0" max="100" step="5"><span id="volT" class="num"></span></label></div>
       <h3 class="dh">돌의 일기</h3>
       <ul class="log" id="log"></ul>
       <button class="danger" id="reset">처음부터 다시</button>
@@ -188,6 +189,7 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
 .tin h1{font-size:clamp(40px,8.5vw,80px);margin:0 0 14px;white-space:nowrap}
 .tq{font-family:"Nanum Myeongjo",serif;font-size:18px;margin:0 0 26px}
 .tb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tb button{background:var(--bg);font-weight:600}.tb button:hover{background:var(--ink);color:var(--bg)}
+.tb #tNew,.tb #tHard,.tb #tAgain{grid-column:span 3;white-space:nowrap}.tb #tNew:not([hidden])+#tHard{grid-column:span 3}
 .tb .pri{grid-column:1/-1;background:var(--ink);color:var(--bg);font-size:20px;min-height:60px}.tb #tNew{grid-column:1/-1;font-weight:400;color:var(--mid);border-color:var(--mid)}
 .tin .ds{margin:14px 0 0}
 @media(max-width:600px){.meta{order:3;width:100%}.meta button{flex:1}}
@@ -195,6 +197,10 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
 .ends button{display:grid;gap:2px;padding:10px 12px;text-align:left;background:var(--bg)}.ends button b{font-weight:600}.ends button small{font-size:12px;color:var(--mid)}
 .ends button.pri{background:var(--ink);color:var(--bg)}.ends button.pri small{color:inherit;opacity:.7}.ends button:disabled{opacity:.4;cursor:default}
 .ends button:not(:disabled):not(.pri):hover{background:var(--ink);color:var(--bg)}
+.ends button.wall{grid-column:1/-1;border:3px double var(--ink);padding:14px 14px;text-align:center;letter-spacing:.06em}.ends button.wall b{font-size:17px;font-weight:700}
+.ends button.wall:not(:disabled){animation:wallP 2.4s ease-in-out infinite}
+@keyframes wallP{0%,100%{box-shadow:0 0 0 0 var(--ink)}50%{box-shadow:4px 4px 0 0 var(--ink)}}
+#shatter{position:fixed;inset:0;z-index:60;pointer-events:none}
 .endscr{position:fixed;inset:0;z-index:45;background:var(--bg);display:grid;place-items:center;padding:24px}.endscr[hidden]{display:none}
 .esin{max-width:560px;text-align:center;font-family:"Nanum Myeongjo",serif;word-break:keep-all}.esin h2{font-size:clamp(34px,6vw,48px);margin:6px 0 26px}
 #esP p{font-size:19px;line-height:1.75;margin:0 0 14px;opacity:0;animation:fin 1.2s forwards}
@@ -225,8 +231,8 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
     <h2 id="eT">에베레스트</h2>
     <p class="q">8,848.86m. 세상에서 가장 높은 곳에 돌을 올려 두었다. 눈보라가 잠깐 멎자 돌이 천천히 기울었고, 다시 굴러 떨어졌다. 그런데 구름 너머에 본 적 없는 산이 서 있다.</p>
     <dl class="stats" id="eS"></dl>
-    <div class="ends"><button id="e-happy"><b>웃으며 다시 민다</b><small></small></button><button id="e-crew"><b>인부들에게 맡긴다</b><small></small></button><button id="e-let"><b>돌을 내려놓는다</b><small></small></button><button id="e-go" class="pri"><b>이세계로 간다</b><small></small></button></div>
-    <p class="ds" style="margin:12px 0 0">어떤 선택을 해도 돌은 다시 아래에 있다. 이세계로 가면 끝없는 산이 이어진다.</p>
+    <div class="ends"><button id="e-happy"><b>웃으며 다시 민다</b><small></small></button><button id="e-crew"><b>인부들에게 맡긴다</b><small></small></button><button id="e-let"><b>돌을 내려놓는다</b><small></small></button><button id="e-go" class="pri"><b>이세계로 간다</b><small></small></button><button id="e-wall" class="wall" hidden><b>벽을 부순다</b><small></small></button></div>
+    <p class="ds" id="eNote" style="margin:12px 0 0">어떤 선택을 해도 돌은 다시 아래에 있다. 이세계로 가면 끝없는 산이 이어진다.</p>
   </div>
 </div>
 <div class="modal pop" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="gT">
@@ -248,12 +254,14 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
   <div class="tin">
     <h1>시시포스의 돌</h1>
     <p class="tq">돌은 언제나 다시 굴러 떨어진다. 그래도 민다.</p>
-    <div class="tb"><button id="tGo" class="pri">시작하기</button><button data-open="achm">업적</button><button data-open="album">엽서첩</button><button data-open="guide">안내</button><button id="tNew" hidden>새로 시작</button></div>
+    <div class="tb"><button id="tGo" class="pri">시작하기</button><button data-open="achm">업적</button><button data-open="album">엽서첩</button><button data-open="guide">안내</button><button id="tNew" hidden>새로 시작</button><button id="tHard">어려움으로 시작</button><button id="tAgain" hidden>돌을 다시 민다</button></div>
+    <p class="ds" id="tHardInfo">어려움: 돌무더기가 없어 쓰러지면 맨 아래까지 굴러간다. 팔은 더디게 늘고, 돌은 1.4배 무겁고 수입은 0.8배. 더 지치고, 더 다치고, 인부는 덜 붙잡는다.</p>
     <p class="ds" id="tInfo"></p>
     <p class="ds">꾹 누르기 · 스페이스 · ↑ · W</p>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
+<canvas id="shatter" hidden aria-hidden="true"></canvas>
 
 <style>
 /* PC·태블릿: 한 화면에 고정, 상점만 안에서 스크롤 */
@@ -336,11 +344,16 @@ const mountName=r=>r<=LAST?MOUNTS[r][0]:ISO_A[ih(r,1)%ISO_A.length]+' '+ISO_B[ih
 const isekai=()=>S.rock>LAST;
 
 /* ---------- 공식 ---------- */
-const BAL={wE:1.31,mE:1,pE:.55,cE:.6,slipE:.5,slip:.4,crewG:1.13,isoW:1.35};
+const BAL_RUG=1.25;
+const BAL={rugE:.6,wE:1.31,mE:1,pE:.55,cE:.6,slipE:.5,slip:.4,crewG:1.13,isoW:1.35};
+const RUG=[1];for(let i=1;i<MOUNTS.length;i++)RUG[i]=RUG[i-1]*Math.max(1,BAL_RUG/(MOUNTS[i][1]/MOUNTS[i-1][1]));
+const rugged=r=>Math.pow(RUG[Math.min(r,LAST)],BAL.rugE);
 const Hr=()=>summit()/100;
+const HARD={w:1.4,inc:.8,slip:1.4,hp:1.25,hap:1.3,grip:.75,inj:1.4};
+const hk=k=>S&&S.hard?HARD[k]:1;
 const priceMul=()=>Math.pow(Hr(),BAL.mE);
-const power=l=>0.5*(1+l)*Math.pow(1.07,l);
-const hpCost=l=>2.2/(1+0.22*l)*(1+0.15*S.rock);
+const power=l=>{const k=S&&S.hard?.65:1;return 0.5*(1+k*l)*Math.pow(1+.07*k,l)};
+const hpCost=l=>2.2/(1+0.22*l)*(1+0.15*S.rock)*hk('hp');
 const maxHpF=l=>100*(1+0.3*l)*Math.pow(1.05,l);
 const regenF=l=>6*(1+0.35*l)*Math.pow(1.04,l);
 const injF=l=>0.025*Math.pow(0.85,l);
@@ -350,13 +363,13 @@ const maxHp=()=>maxHpF(S.up.heart);
 const gritMul=()=>1+.3*S.up.grit*Math.max(0,Math.min(1,(.6-Math.max(0,S.hp)/maxHp())/.6));
 const hapPowK=()=>.4+.06*S.up.smile,hapIncK=()=>.2+.03*S.up.smile;
 const manPow=l=>(1+hapPowK()*S.hap)*power(l)*Math.pow(Hr(),BAL.pE)*Math.pow(1.25,S.pup.power);
-const weight=()=>Math.pow(Hr(),BAL.wE)*Math.pow(.93,S.up.chisel)*(isekai()?Math.pow(BAL.isoW,S.rock-LAST):1);
+const weight=()=>Math.pow(Hr(),BAL.wE)*rugged(S.rock)*hk('w')*Math.pow(.93,S.up.chisel)*(isekai()?Math.pow(BAL.isoW,S.rock-LAST):1);
 const summit=()=>mountH(S.rock);
 const nextSummit=()=>mountH(S.rock+1);
 const memory=()=>1+0.1*Math.sqrt(S.summits);
 const soulMul=()=>1+.03*S.ppTotal;
-const mpm=()=>Math.pow(Hr(),BAL.mE)*memory()*Math.pow(1.15,S.up.barter)*Math.pow(1.25,S.pup.income)*soulMul()*achMul()*(1+hapIncK()*S.hap);
-const slip=()=>slipF(S.up.leg)*(wx('rain')?3:wx('snow')?0:1);
+const mpm=()=>hk('inc')*Math.pow(Hr(),BAL.mE)*memory()*Math.pow(1.15,S.up.barter)*Math.pow(1.25,S.pup.income)*soulMul()*achMul()*(1+hapIncK()*S.hap);
+const slip=()=>slipF(S.up.leg)*hk('slip')*(wx('rain')?3:wx('snow')?0:1);
 const ppm=()=>US/summit();
 const rockR=()=>28+10*Math.min(S.rock,14),MS=1.5;
 const MILES=[10,25,50,100,200,400,800,1600];
@@ -367,7 +380,7 @@ const autoV=()=>CREW.reduce((a,c,i)=>a+crewF(i),0)/weight()*(on('meal')?2:1);
 const on=k=>!!(G&&G.ev&&G.ev.k===k&&G.ev.phase==='on');
 const gripBase=n=>n<=0?0:.97*Math.min(1,Math.log(1+n)/Math.log(501));
 const gripP=()=>{const n=crewTot();if(n<=0)return 0;const need=slipF(S.up.leg)*(wx('rain')?3:1)*1.5;
- return gripBase(n)*Math.min(1,autoV()/need)};
+ return gripBase(n)*hk('grip')*Math.min(1,autoV()/need)};
 const wx=k=>!!(G&&G.wx&&G.wx.k===k);
 
 const BODY=[
@@ -408,8 +421,8 @@ const lifeEarned=()=>Math.max(0,S.total-S.base);
 const gainAt=r=>r>=4?Math.floor(Math.pow(r-3,1.5)):0;
 const rebirthGain=()=>gainAt(S.maxRock);
 const nextGainRock=()=>{let r=Math.max(4,S.maxRock+1);while(gainAt(r)<=rebirthGain())r++;return r};
-const locked=b=>(b.r||0)>S.maxRock;
-const segs=()=>2+S.up.cairn;
+const locked=b=>(b.r||0)>S.maxRock||(S.hard&&b.k==='cairn');
+const segs=()=>S.hard?1:2+S.up.cairn;
 const CREW=[
  {n:'떠돌이',d:'갈 곳 없는 자. 옆에서 같이 민다.',f:0.4,c:15,r:0},
  {n:'일꾼',d:'일당을 받으면 군말이 없다.',f:3,c:180,r:0},
@@ -422,7 +435,7 @@ const CREW=[
 const PARTS=[{k:'armF',t:'팔꿈치가 꺾였다'},{k:'armB',t:'어깨가 빠질 듯하다'},{k:'legF',t:'발목을 삐었다'},{k:'legB',t:'무릎이 시큰하다'},{k:'back',t:'허리가 삐끗했다'}];
 const LINES=['바람이 차다. 돌은 벌써 아래에 있다.','정상은 좁다. 머물 자리가 없다.','내려가는 길은 가볍다. 손이 비어 있으니까.','구름이 발밑에 있다. 그래도 돌을 생각한다.','이번에도 정상이었다. 다음에도 그럴 것이다.','아무도 박수치지 않는다. 그래도 괜찮다.'];
 
-const newState=()=>({ui:{x:null,y:null,op:1,min:false},bgm:true,vol:.6,hap:.2,seen:{},endings:{},ach:{},cards:{},lf:{body:0,tool:0,crew:0,fall:0,t0:0},money:0,total:0,alt:0,best:0,rock:0,summits:0,hp:100,up:{arm:0,leg:0,heart:0,lung:0,bone:0,hand:0,rhythm:0,grit:0,will:0,calm:0,medit:0,smile:0,chisel:0,cairn:0,song:0,barter:0,beacon:0,lever:0,tent:0,boss:0},crew:[0,0,0,0,0,0,0],v:2,ended:false,play:0,allSum:0,pp:0,ppTotal:0,base:0,maxRock:0,rebirths:0,pup:{power:0,income:0,crew:0,start:0,keep:0},autoBuy:true,auto:false,snd:true,log:[],flags:{},t:Date.now()});
+const newState=()=>({ui:{x:null,y:null,op:1,min:false},bgm:true,vol:.6,hap:.2,seen:{},endings:{},ach:{},cards:{},lf:{body:0,tool:0,crew:0,fall:0,t0:0},money:0,total:0,alt:0,best:0,rock:0,summits:0,hp:100,up:{arm:0,leg:0,heart:0,lung:0,bone:0,hand:0,rhythm:0,grit:0,will:0,calm:0,medit:0,smile:0,chisel:0,cairn:0,song:0,barter:0,beacon:0,lever:0,tent:0,boss:0},crew:[0,0,0,0,0,0,0],v:2,ended:false,play:0,allSum:0,pp:0,ppTotal:0,base:0,maxRock:0,rebirths:0,pup:{power:0,income:0,crew:0,start:0,keep:0},autoBuy:true,auto:false,hard:false,snd:true,log:[],flags:{},t:Date.now()});
 const newG=()=>({combo:0,segs:0,time:0,vm:0,lastPush:-9,pt:0,inj:0,injPart:'',mode:'push',fallT:0,target:0,grip:false,manU:0,manPose:'stand',face:1,ph:0,cam:0,off:0,rest:false,shake:0,earn:0,rate:0,rt:0,flAcc:0,flT:0,parts:[],floats:[],sumT:0,amt:1,press:false,ev:null,evT:25,trav:null,flash:0,zoom:0,wx:{k:'clear',t:45,max:45},snow:0,spd:0,abT:0});
 let S=newState(),G=newG();
 
@@ -508,21 +521,21 @@ function push(pf){if(G.mode!=='push')return;
  G.vm+=p*6;
  if(Math.random()<.5)sfx('push');
  for(let i=0;i<2;i++)G.parts.push({u:G.manU+(Math.random()-.5)*12,y:g(G.manU)+2,vu:-8-Math.random()*20,vy:6+Math.random()*14,life:.6,max:.6,k:'dust',r:1.5+Math.random()*2});
- if(Math.random()<injF(S.up.bone)*(wx('sand')?2:1)){const pt=PARTS[Math.floor(Math.random()*PARTS.length)],dmg=maxHp()*.12;S.hp-=dmg;addHap(-.06);G.inj=5;G.injPart=pt.k;G.shake=8;sfx('hurt');
+ if(Math.random()<injF(S.up.bone)*hk('inj')*(wx('sand')?2:1)){const pt=PARTS[Math.floor(Math.random()*PARTS.length)],dmg=maxHp()*.12;S.hp-=dmg;addHap(-.06);G.inj=5;G.injPart=pt.k;G.shake=8;sfx('hurt');
   addFloat(G.manU,g(G.manU)+70,pt.t+'  −'+fmt(dmg),true);once('hurt1','처음으로 몸이 비명을 질렀다. 다치면 잠시 힘이 반으로 준다. 뼈가 단단해지면 덜 다친다.')}
  if(S.hp<=0)collapse()}
 function collapse(){S.lf.fall++;addHap(-.09);say(pick(FALL_LINE[tier()]),false);const av=autoV();G.mode='fall';G.fallT=0;G.manPose='down';G.vm=0;S.hp=0;const gp=gripP();G.grip=gp>0&&Math.random()<gp;
  if(gp>0)addFloat(G.manU,g(G.manU)+90,G.grip?'인부들이 붙잡았다':'인부들이 놓쳤다',!G.grip);
  const q=summit()/segs();G.target=Math.floor(S.alt/q+1e-9)*q;G.shake=14;sfx('fall');
  addFloat(G.manU,g(G.manU)+60,'쓰러졌다',true);
- once('fall1','무릎이 꺾였다. 돌은 기다려 주지 않는다. 그래도 아래 돌무더기에서는 멈춘다.')}
+ once('fall1',S.hard?'무릎이 꺾였다. 돌은 기다려 주지 않는다. 멈출 곳도 없다. 맨 아래까지 굴러간다.':'무릎이 꺾였다. 돌은 기다려 주지 않는다. 그래도 아래 돌무더기에서는 멈춘다.')}
 function reachSummit(){S.allSum++;addHap(.1);G.flare=1;const bonus=summit()*mpm()*.5*(1+.5*S.up.beacon);S.alt=summit();G.mode='summit';G.sumT=0;G.vm=0;S.money+=bonus;S.total+=bonus;S.summits++;
  addFloat(S.alt*ppm(),g(US)+rockR()*2+30,'정상 +'+fmt(bonus),true);sfx('summit');
  once('sum1','정상이다. 바람이 차다. 그리고 돌이 다시 굴러간다.');
  checkAch('sum',{r:S.rock,wx:G.wx.k,night:on('night'),inj:G.inj>0,hp:Math.max(0,S.hp)/maxHp()});addCard(S.rock);
  if(S.rock===LAST&&(!S.ended||!S.auto)){S.ended=true;openEnding();return}
- if(S.auto){if(Math.random()<.3)say(pick(SUM_LINE[tier()]),false);toast('정상 '+S.summits+'회째 · 보너스 ₯'+fmt(bonus))}else openModal(bonus)}
-function descend(big){$('modal').hidden=true;$('ending').hidden=true;$('endscr').hidden=true;if(G.mode!=='summit')return;
+ if(S.auto){if(Math.random()<.3)say(pick(SUM_LINE[tier()]),false);toast('정상 '+S.summits+'회째 · 보너스 ₯'+fmt(bonus))}else G.pendModal=bonus}
+function descend(big){G.pendModal=null;$('modal').hidden=true;$('ending').hidden=true;$('endscr').hidden=true;if(G.mode!=='summit')return;
  if(big){S.rock++;S.best=0;S.maxRock=Math.max(S.maxRock,S.rock);addLog((isekai()?'이세계 · ':'')+mountName(S.rock)+' '+fmtM(summit())+'. 더 큰 돌, 더 높은 산, 같은 하루.');if(S.rock===LAST+1)once('isekai','구름 너머에 본 적 없는 산이 서 있었다. 이세계의 산에는 끝이 없다.')}
  S.alt=summit();G.off=0;G.manU=pushU();G.mode='fall';G.target=0;G.grip=false;G.fallT=0;G.manPose='stand';S.hp=maxHp();sfx('roll');refreshShop();if(big)arrive()}
 
@@ -562,7 +575,7 @@ function wxUpdate(dt){G.wx.t-=dt;G.snow+=((wx('snow')?1:0)-G.snow)*Math.min(1,dt
  if(G.wx.k==='clear'){const h=summit(),w=isekai()?{rain:2,snow:2,sand:2}:h>=5000?{rain:1,snow:6,sand:0}:h>=2000?{rain:2,snow:3,sand:1}:{rain:3,snow:1.5,sand:2};
   const ks=Object.keys(w);let t=ks.reduce((a,x)=>a+w[x],0)*Math.random();k=ks[0];for(const x of ks){t-=w[x];if(t<=0){k=x;break}}d=35+Math.random()*35;once('wx-'+k,WX[k].log)}
  G.wx={k,t:d,max:d}}
-function rebirth(){const gain=rebirthGain();if(gain<1)return;
+function rebirth(){if(S.freed)return;const gain=rebirthGain();if(gain<1)return;
  S.pp+=gain;S.ppTotal+=gain;S.rebirths++;
  const will=S.up.will,boss=S.up.boss,f=newState();
  for(const k of['alt','best','rock','summits','maxRock'])S[k]=f[k];
@@ -583,14 +596,15 @@ function buyMeal(){if(!G.ev||G.ev.k!=='meal'||G.ev.phase!=='offer'||S.money<G.ev
 
 /* ---------- 갱신 ---------- */
 function update(dt){
- G.time+=dt;S.play+=dt;if(S.up.medit||S.hap<.05*S.up.calm)addHap(.0008*S.up.medit*dt);G.flare=Math.max(0,(G.flare||0)-dt*.4);G.perfT=Math.max(0,(G.perfT||0)-dt);G.inj=Math.max(0,G.inj-dt);G.shake=Math.max(0,G.shake-dt*30);
+ G.time+=dt;if(G.mode==='freed'){G.flare=Math.max(0,(G.flare||0)-dt*.4);S.alt=summit();S.hp=maxHp();if(S.hap<.9)addHap(.01*dt);return}
+ S.play+=dt;if(S.up.medit||S.hap<.05*S.up.calm)addHap(.0008*S.up.medit*dt);G.flare=Math.max(0,(G.flare||0)-dt*.4);G.perfT=Math.max(0,(G.perfT||0)-dt);G.inj=Math.max(0,G.inj-dt);G.shake=Math.max(0,G.shake-dt*30);
  const mh=maxHp(),av=autoV();
  if(G.mode==='push'){
   let want=G.press;
   if(S.up.will){const lo=S.up.grit?.15:.25,hi=S.up.grit?.7:.95;if(G.rest){if(S.hp>=mh*hi)G.rest=false}else if(S.hp<mh*lo)G.rest=true;if(!G.rest)want=true}
   if(want){G.pt+=dt;const iv=1/rateF(S.up.hand);while(G.pt>=iv&&G.mode==='push'){G.pt-=iv;push()}}else G.pt=0;
   const idle=G.time-G.lastPush>.7;
-  if(idle){S.hp=Math.min(mh,S.hp+regenF(S.up.lung)*(wx('rain')?1.5:1)*dt);G.combo=0;if(G.time-G.lastPush>2.5&&S.hap<.6+.03*S.up.calm)addHap(.006*dt)}else addHap(-.006*dt);
+  if(idle){S.hp=Math.min(mh,S.hp+regenF(S.up.lung)*(wx('rain')?1.5:1)*dt);G.combo=0;if(G.time-G.lastPush>2.5&&S.hap<.6+.03*S.up.calm)addHap(.006*dt)}else addHap(-.006*hk('hap')*dt);
   if(on('night'))addHap(.003*dt);
   const vm=G.vm;G.vm*=Math.exp(-6*dt);
   let v=vm+av;if(idle)v-=slip();
@@ -613,7 +627,7 @@ function update(dt){
   if(G.mode==='walk'){const tu=pushU(),d=tu-G.manU,sp=Math.max(280,Math.abs(d)*1.6,av*ppm()+200),st=Math.sign(d)*Math.min(Math.abs(d),sp*dt);
    G.manU+=st;const ph0=G.ph;G.ph+=Math.abs(st)*.09;if(Math.floor(ph0/Math.PI)!==Math.floor(G.ph/Math.PI)&&Math.random()<.6)sfx('step');if(d)G.face=Math.sign(d);
    if(Math.abs(tu-G.manU)<3){G.mode='push';G.lastPush=G.time-1;G.grip=false}}
- }else if(G.mode==='summit'){G.sumT+=dt;if(S.auto&&G.sumT>1.2&&$('ending').hidden&&$('endscr').hidden)descend(false)}
+ }else if(G.mode==='summit'){G.sumT+=dt;if(G.pendModal!=null&&G.sumT>(S.spec!==false?1.5:.2)){const bn=G.pendModal;G.pendModal=null;openModal(bn)}if(S.auto&&G.sumT>1.2&&$('ending').hidden&&$('endscr').hidden)descend(false)}
  evUpdate(dt);wxUpdate(dt);G.abT+=dt;if(G.abT>.5){G.abT=0;autoBuy()}
  G.flash=Math.max(0,G.flash-dt*1.6);
  if(G.trav){G.trav.u-=95*dt;if(G.trav.u<S.alt*ppm()-6000)G.trav=null}
@@ -792,11 +806,20 @@ function draw(dt){
  // 카메라: 인부 줄이 다 들어오도록 뒤로 물러난다
  const ZB=W<600?.72:.8,ZMIN=.4,right=Math.max(ub+r+150,lay.maxU+80),left=Math.min(lay.minU,G.manU,ub)-80;
  const zt=Math.max(ZMIN,Math.min(ZB,W*.96/Math.max(1,right-left)));
- G.zoom=G.zoom?G.zoom+(zt-G.zoom)*Math.min(1,dt*2.2):zt;const z=G.zoom;
- const zk=Math.max(0,Math.min(1,(ZB-z)/(ZB-ZMIN))),ax=Math.max(.45,Math.min(.6+.24*zk,1-(r+90)*z/W));
- const tgt=G.mode==='walk'?(ub+G.manU)/2:ub;
- if(G.mode==='push'||G.mode==='summit')G.cam=tgt;else G.cam+=(tgt-G.cam)*Math.min(1,dt*5);const lim=W*.22/z;if(G.cam<tgt-lim)G.cam=tgt-lim;if(G.cam>tgt+lim)G.cam=tgt+lim;
- const camG=g(G.cam),by=H*.66+Math.min(r*z,90)*.3;
+ // 정상 연출: 정상에 가까워지면 산 전체가 보이도록 멀리 물러난다
+ const fr=S.alt/summit(),sOn=S.spec!==false&&!titleOpen(),sm=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)};
+ const spT=G.mode==='freed'?1:!sOn?0:G.mode==='summit'?1:G.mode==='push'?sm((fr-.78)/.16):0;G.spk=(G.spk||0)+(spT-(G.spk||0))*Math.min(1,dt*(spT>(G.spk||0)?.9:1.6));const spk=G.spk<.002?0:G.spk;
+ const zFit=Math.min(W*.82/(US+900),H*.7/(US*T+300)),zs=Math.max(.1,zFit),fits=zs<=zFit*1.02,camW=fits?US*.5+450:Math.min(ub+W*.18/zs,US+200),ztB=spk?Math.exp(Math.log(zt)*(1-spk)+Math.log(zs)*spk):zt;
+ G.zoom=G.zoom?G.zoom+(ztB-G.zoom)*Math.min(1,dt*2.2):ztB;const z=G.zoom;
+ const zk=Math.max(0,Math.min(1,(ZB-z)/(ZB-ZMIN))),axN=Math.max(.45,Math.min(.6+.24*zk,1-(r+90)*z/W)),ax=axN+(.5-axN)*spk;
+ const tgt=G.mode==='walk'?(ub+G.manU)/2:ub;if(G.camN===undefined)G.camN=tgt;
+ if(G.mode==='push'||G.mode==='summit')G.camN=tgt;else G.camN+=(tgt-G.camN)*Math.min(1,dt*5);const lim=W*.22/z;if(G.camN<tgt-lim)G.camN=tgt-lim;if(G.camN>tgt+lim)G.camN=tgt+lim;
+ G.cam=G.camN+(camW-G.camN)*spk;
+ {const pad=60,lo=Math.min(G.manU-30,ub-r),hi=Math.max(G.manU+30,ub+r),L0=G.cam-(W*ax-pad)/z,R0=G.cam+(W*(1-ax)-pad)/z;
+  if(hi-lo<(W-2*pad)/z){if(hi>R0)G.cam+=hi-R0;else if(lo<L0)G.cam-=L0-lo}}
+ const camG=g(G.cam);let by=(H*.66+Math.min(r*z,90)*.3)*(1-spk)+(fits?H*.93-US*T*zs*.5:H*.7-(g(camW)-g(ub))*zs)*spk;
+ if(spk){const topW=Math.max(g(ub)+2*r,g(G.manU)+100),botW=Math.min(g(G.manU),g(ub)),tY=by+(camG-topW)*z,bY=by+(camG-botW)*z;
+  if(tY<H*.14)by+=H*.14-tY;else if(bY>H*.92)by-=bY-H*.92}
  ctx.save();if(G.shake)ctx.translate((Math.random()-.5)*G.shake,(Math.random()-.5)*G.shake);
  const bgEvery=RS.ema<20?1:RS.ema<34?2:3,bgNow=!BGC.ok||((G.fc=(G.fc||0)+1)%bgEvery===0),mctx=ctx;
  if(bgNow){ctx=bgc;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.paper;ctx.fillRect(0,0,W,H);
@@ -931,7 +954,7 @@ function draw(dt){
  // 이름표가 겹치면 위로 비켜 쌓는다
  ctx.font='600 '+Math.round(11/z)+'px "IBM Plex Sans KR",sans-serif';const placed=[],lh=14/z;
  labels.sort((a,b)=>b[1]-a[1]);
- for(const lb of labels){const w=ctx.measureText(lb[0]).width+6/z;let y=lb[2];
+ if(spk<.5)for(const lb of labels){const w=ctx.measureText(lb[0]).width+6/z;let y=lb[2];
   for(let tries=0;tries<12&&placed.some(p=>Math.abs(p[0]-lb[1])<(p[2]+w)/2&&Math.abs(p[1]-y)<lh);tries++)y-=lh;
   placed.push([lb[1],y,w]);txt(lb[0],lb[1],y,11,K.mid)}
  if(S.up.song>0&&(lay.figs.length||lay.mass.length)){const src=lay.figs.concat(lay.mass),nn=Math.min(3+S.up.song*2,26);ctx.fillStyle=K.ink;ctx.strokeStyle=K.ink;
@@ -939,14 +962,22 @@ function draw(dt){
    ctx.globalAlpha=Math.max(0,Math.min(1,(1-t)*1.6,t*6));ctx.beginPath();ctx.ellipse(x,y,3.6*k,2.6*k,-.4,0,TAU);ctx.fill();L([[x+3.3*k,y-1],[x+3.3*k,y-15*k]],1.3);
    if(i%2)L([[x+3.3*k,y-15*k],[x+8*k,y-10*k]],1.3);else{ctx.beginPath();ctx.ellipse(x+11*k,y-2*k,3.6*k,2.6*k,-.4,0,TAU);ctx.fill();L([[x+14.3*k,y-3*k],[x+14.3*k,y-17*k]],1.3);L([[x+3.3*k,y-15*k],[x+14.3*k,y-17*k]],2.2)}}
   ctx.globalAlpha=1}
- if(tail)txt('인부 '+fmt(lay.tot)+'명'+(lay.rest>MASSMAX?' (그림은 일부)':''),tail.hd[0],tail.hd[1]-40,13,K.ink);
+ if(tail&&spk<.5)txt('인부 '+fmt(lay.tot)+'명'+(lay.rest>MASSMAX?' (그림은 일부)':''),tail.hd[0],tail.hd[1]-40,13,K.ink);
  // 나그네
  if(G.trav){const f=stick({x:SX(G.trav.u),gy:gyS,dir:-1,pose:'walk',ph:G.trav.u*.09,s:1.2,lw:{a:1.6,l:1.6,b:1.8},col:K.ink});extras(0,f,K.ink,1.2)}
  // 먼지, 자갈, 글자
  for(const p of G.parts){const x=SX(p.u),y=SY(p.y),a=p.life/p.max;ctx.globalAlpha=a;
   if(p.k==='dust'){ctx.strokeStyle=K.ink;ctx.lineWidth=LW;ctx.beginPath();ctx.arc(x,y,p.r*(1+(1-a)*2),0,TAU);ctx.stroke()}else{ctx.fillStyle=K.ink;ctx.fillRect(x,y,2.5*LW,2.5*LW)}}
  ctx.globalAlpha=1;ctx.textAlign='center';
- for(const f of G.floats){ctx.globalAlpha=Math.min(1,f.life);txt(f.t,SX(f.u),SY(f.y),f.big?15:12)}
+ for(const f of G.floats){if(spk>.5&&!f.big)continue;ctx.globalAlpha=Math.min(1,f.life);txt(f.t,SX(f.u),SY(f.y),f.big?15:12)}
+ if(spk>.05){ctx.globalAlpha=spk;const st=Math.max(20,6/z);
+  ctx.strokeStyle=K.paper;ctx.lineWidth=3/z;ctx.setLineDash([10/z,7/z]);ctx.beginPath();for(let u=0;u<=ub;u+=st)u?ctx.lineTo(SX(u),SY(g(u))-2/z):ctx.moveTo(SX(u),SY(g(u))-2/z);ctx.lineTo(SX(ub),SY(g(ub))-2/z);ctx.stroke();ctx.setLineDash([]);
+  {const px=SX(G.manU),py=SY(g(G.manU)+45),pr=Math.max(55,20/z);ctx.lineWidth=2.5/z;ctx.strokeStyle=K.paper;ctx.beginPath();ctx.arc(px,py,pr,0,TAU);ctx.stroke();ctx.lineWidth=1.2/z;ctx.strokeStyle=K.ink;ctx.beginPath();ctx.arc(px,py,pr,0,TAU);ctx.stroke();
+   ctx.textAlign='center';txt('나',px-pr-8/z,py+4/z,12)}
+  const mx=SX(ub),my=SY(g(ub)+r*2)-14/z,bob=Math.sin(G.time*3)*3/z;
+  ctx.fillStyle=K.ink;ctx.strokeStyle=K.paper;ctx.lineWidth=2/z;ctx.beginPath();ctx.moveTo(mx,my+bob);ctx.lineTo(mx-8/z,my-12/z+bob);ctx.lineTo(mx+8/z,my-12/z+bob);ctx.closePath();ctx.stroke();ctx.fill();
+  ctx.textAlign='center';txt(fmtLen(S.alt),mx,my-18/z+bob,13);
+  ctx.globalAlpha=1}
  ctx.globalAlpha=1;ctx.restore();LW=1;
  // ---- 화면 위 날씨 ----
  if(wx('rain')){ctx.strokeStyle=K.mid;ctx.lineWidth=1;ctx.globalAlpha=.6;const m=W+200;
@@ -977,14 +1008,14 @@ function crewCost(i,n){const r=BAL.crewG;return Math.ceil(priceMul()*CREW[i].c*M
 function crewMax(i){const r=BAL.crewG,a=priceMul()*CREW[i].c*Math.pow(r,S.crew[i]);return Math.max(0,Math.floor(Math.log(S.money*(r-1)/a+1)/Math.log(r)))}
 function refreshShop(){
  const tab=(document.querySelector('[data-t][aria-selected=true]')||{dataset:{t:'body'}}).dataset.t;
- if(tab==='body'||tab==='tool')for(const b of ALL){const row=$('b-'+b.k),l=S.up[b.k],mx=b.max!=null&&l>=b.max,c=bodyCost(b),btn=row.querySelector('.buy'),lk=locked(b);
+ if(tab==='body'||tab==='tool')for(const b of ALL){const row=$('b-'+b.k),l=S.up[b.k],mx=b.max!=null&&l>=b.max,c=bodyCost(b),btn=row.querySelector('.buy'),lk=locked(b);if(S.hard&&b.k==='cairn'){setHid(row,true);continue}
   row.classList.toggle('lock',lk);setT(row.querySelector('.nm').firstChild,lk?'???':b.n);setT(row.querySelector('.ds'),lk?mountName(b.r)+'에 닿으면 열린다.':b.d);
   if(lk){setT(row.querySelector('.lv'),'');setT(row.querySelector('.ef'),'');continue}
   setT(row.querySelector('.lv'),b.max===1?'':'Lv '+l+(b.max?' / '+b.max:''));
   setT(row.querySelector('.ef'),mx?b.eff(l):b.eff(l)+' → '+b.eff(l+1));
   setT(btn,mx?'완료':'₯ '+fmt(c));setD(btn,mx||S.money<c)}
  let lockShown=false;
- if(tab==='crew'){const gp=gripP(),n=crewTot();setT($('gripInfo'),n?'내가 쓰러지면 인부들이 돌을 붙잡을 확률 '+Math.round(gp*100)+'%'+(gp<gripBase(n)-.005?' (힘이 모자라 깎임)':''):'인부가 없다. 쓰러지면 돌은 굴러 내려간다.')}
+ if(tab==='crew'){const gp=gripP(),n=crewTot();setT($('gripInfo'),n?'내가 쓰러지면 인부들이 돌을 붙잡을 확률 '+Math.round(gp*100)+'%'+(gp<gripBase(n)*hk('grip')-.005?' (힘이 모자라 깎임)':''):'인부가 없다. 쓰러지면 돌은 굴러 내려간다.')}
  if(tab==='crew')CREW.forEach((c,i)=>{const row=$('c-'+i),vis=crewVis(i);setHid(row,!vis&&lockShown);row.classList.toggle('lock',!vis);
   if(!vis){lockShown=true;setT(row.querySelector('.cn'),'???');setT(row.querySelector('.lv'),'');setT(row.querySelector('.ds'),S.maxRock<c.r?mountName(c.r)+'에 닿으면 드러난다.':'앞선 인부를 한 명 고용하면 드러난다.');setT(row.querySelector('.ef'),'');return}
   const n=G.amt==='max'?Math.max(1,crewMax(i)):G.amt,cost=crewCost(i,n),m=crewMult(i),nx=MILES.find(x=>S.crew[i]<x),btn=row.querySelector('.buy');
@@ -993,8 +1024,8 @@ function refreshShop(){
   setT(row.querySelector('.ef'),'1명 '+fmtLen(c.f*m*crewMulAll()/weight())+'/초 · 합계 '+fmtLen(crewF(i)/weight())+'/초'+(nx?' · '+nx+'명에 ×2':''));
   setT(btn,'+'+n+'  ₯ '+fmt(cost));setD(btn,S.money<cost)});
  const nsm=nextSummit(),nm=(S.rock+1>LAST?'이세계 · ':'')+mountName(S.rock+1);
- if(tab==='rock')setH($('rockStats'),[['지금 산',(isekai()?'이세계 · ':'')+mountName(S.rock)],['무게','×'+fmt(weight())],['산 높이',fmtM(summit())],['1m당 수입','₯ '+fmt(mpm())],['정상 도달',S.summits+'회'],['기억 보너스','+'+Math.round((memory()-1)*100)+'%'],['인부 속도',fmtLen(autoV())+'/초'],['쉴 때 미끄럼',fmtLen(slip())+'/초'],['최고 고도',fmtLen(S.best)],['누적 수입','₯ '+fmt(S.total)],['다음 산',nm+' '+fmtM(nsm)],['가 본 가장 높은 산',mountName(S.maxRock)],['정상에 오른 횟수(전체)',S.allSum+'회'],['업적 보너스','모든 수입 +'+Math.round((achMul()-1)*100)+'%']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join(''));
- setT($('tAuto'),'정상에서 같은 산 자동 재시작: '+(S.auto?'켜짐':'꺼짐'));
+ if(tab==='rock')setH($('rockStats'),[['지금 산',(isekai()?'이세계 · ':'')+mountName(S.rock)],['무게','×'+fmt(weight())],...(S.rock>0&&!isekai()?[['산의 험준함','×'+rugged(S.rock).toFixed(2)]]:[]),...(S.hard?[['난이도','어려움']]:[]),['산 높이',fmtM(summit())],['1m당 수입','₯ '+fmt(mpm())],['정상 도달',S.summits+'회'],['기억 보너스','+'+Math.round((memory()-1)*100)+'%'],['인부 속도',fmtLen(autoV())+'/초'],['쉴 때 미끄럼',fmtLen(slip())+'/초'],['최고 고도',fmtLen(S.best)],['누적 수입','₯ '+fmt(S.total)],['다음 산',nm+' '+fmtM(nsm)],['가 본 가장 높은 산',mountName(S.maxRock)],['정상에 오른 횟수(전체)',S.allSum+'회'],['업적 보너스','모든 수입 +'+Math.round((achMul()-1)*100)+'%']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join(''));
+ setT($('tAuto'),'정상에서 같은 산 자동 재시작: '+(S.auto?'켜짐':'꺼짐'));setT($('tSpec'),'정상 가까이에서 산 전체 보기: '+(S.spec!==false?'켜짐':'꺼짐'));
  setT($('tSnd'),'효과음: '+(S.snd?'켜짐':'꺼짐'));setT($('tBgm'),'배경음 (바람·비·마음의 화음): '+(S.bgm?'켜짐':'꺼짐'));
  if(document.activeElement!==$('vol'))$('vol').value=Math.round(S.vol*100);setT($('volT'),Math.round(S.vol*100)+'%');
  setHid($('autoRow'),!S.up.boss);setT($('tBuy'),'십장 자동 구매: '+(S.autoBuy?'켜짐':'꺼짐')+' ('+['','몸','몸·도구','몸·도구·인부'][S.up.boss]+')');
@@ -1053,20 +1084,52 @@ const ENDS={
  let:{n:'내려놓음',need:()=>true,why:'',cont:false,txt:['돌을 놓았다.','돌은 굴러가지 않았다. 처음으로, 그냥 거기 있었다.','맨손으로 산을 내려왔다. 가벼웠다. 그런데 손이 자꾸 허전했다.','다음 날 아침, 산 아래에 돌이 있었다. 나는 그 앞에 섰다. 이번에는 내가 고른 돌이다.']},
  crew:{n:'모두의 돌',need:()=>crewTot()>=1000,why:'인부 1,000명',cont:false,txt:['인부들이 돌을 둘러쌌다.','누구의 것도 아니게 된 돌은 이상하게 가벼웠다.','나는 맨 뒤에 서서 앞사람의 등을 밀었다.','이제 아무도 혼자 밀지 않는다.']},
  happy:{n:'행복한 시시포스',need:()=>S.hap>=.75,why:'마음 75% 이상',cont:false,txt:['돌이 굴러 내려간다. 나는 그 뒤를 천천히 따라 걷는다.','이 내리막이 좋다. 다시 오를 오르막도.','형벌이라 부르던 것을 나는 이제 하루라고 부른다.','누군가 나를 불쌍히 여길지도 모르겠다. 상관없다. 나는 지금 웃고 있다.']},
+ wall:{n:'벽 너머',need:()=>!!S.hard,why:'어려움으로 오르기',cont:false,final:true,txt:['이번에는 돌을 붙잡지 않았다. 들어 올렸다.','정상에는 늘 보이지 않는 벽이 있었다. 돌을 다시 아래로 돌려보내는 벽.','돌로 벽을 내리쳤다. 한 번, 두 번, 백 번. 금이 갔다.','벽이 무너지자 바람이 멎었다. 돌은 정상에 그대로 있었다.','순환이 끝났다. 처음으로, 내일이 비어 있다.']},
  go:{n:'산 너머',need:()=>true,why:'',cont:true,txt:['구름 너머에 본 적 없는 산이 서 있었다.','끝이 없다는 건 형벌일까, 선물일까.','대답 대신 돌을 고쳐 잡았다.']},
 };
 const endCount=()=>Object.keys(S.endings).length;
+const endTotal=()=>4+(S.hard||S.endings.wall?1:0);
 function openEnding(){const hh=Math.floor(S.play/3600),mm=Math.floor(S.play%3600/60);
- $('eS').innerHTML=[['걸린 시간',(hh?hh+'시간 ':'')+mm+'분'],['정상에 오른 횟수',S.allSum+'회'],['마음',hapState(S.hap)+' '+Math.round(S.hap*100)+'%'],['인부',fmt(crewTot())+'명'],['모은 엔딩',endCount()+' / 4']].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
+ $('eS').innerHTML=[['걸린 시간',(hh?hh+'시간 ':'')+mm+'분'],['정상에 오른 횟수',S.allSum+'회'],['마음',hapState(S.hap)+' '+Math.round(S.hap*100)+'%'],['인부',fmt(crewTot())+'명'],['모은 엔딩',endCount()+' / '+endTotal()]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join('');
  for(const k of Object.keys(ENDS)){const E=ENDS[k],b=$('e-'+k),ok=E.need();b.disabled=!ok;b.querySelector('small').textContent=ok?(S.endings[k]?'본 엔딩':'새 엔딩'):'필요: '+E.why}
+ $('e-wall').hidden=!S.hard;$('e-wall').querySelector('small').textContent=S.endings.wall?'본 엔딩 · 순환을 끝낸다':'어려움을 견딘 자만 · 순환을 끝낸다';
+ $('eNote').textContent=S.hard?'다른 선택을 하면 돌은 다시 아래에 있다. 벽을 부수면 이 순환은 끝난다.':'어떤 선택을 해도 돌은 다시 아래에 있다. 이세계로 가면 끝없는 산이 이어진다.';
  if(!S.flags.ev0){S.flags.ev0=1;addLog('에베레스트 8,848.86m. 세상에서 가장 높은 곳에 돌을 올렸다.')}
  $('ending').hidden=false;$('e-go').focus()}
 let endKey='go';
-function chooseEnd(k){const E=ENDS[k];if(!E.need())return;endKey=k;const first=!S.endings[k];if(first)S.endings[k]=Date.now();
- $('ending').hidden=true;$('esT').textContent=E.n;$('esL').textContent='엔딩 · '+endCount()+' / 4';
+function chooseEnd(k){const E=ENDS[k];if(!E.need())return;if(k==='wall'&&!G.shat){$('ending').hidden=true;shatter(()=>{G.shat=0;chooseEnd2(k)});return}chooseEnd2(k)}
+function chooseEnd2(k){const E=ENDS[k];endKey=k;const first=!S.endings[k];if(first)S.endings[k]=Date.now();
+ $('ending').hidden=true;$('esT').textContent=E.n;$('esL').textContent=(E.final?'진짜 엔딩 · ':'엔딩 · ')+endCount()+' / '+endTotal();
  $('esP').innerHTML=E.txt.map((t,i)=>`<p style="animation-delay:${.4+i*1.1}s">${esc(t)}</p>`).join('');
  $('esGo').style.animationDelay=(.6+E.txt.length*1.1)+'s';$('endscr').hidden=false;sfx('gong');addLog('엔딩 · '+E.n);if(first)checkAch('tick')}
-function closeEnd(){$('endscr').hidden=true;if(G.mode==='summit')descend(ENDS[endKey].cont);grab()}
+function closeEnd(){$('endscr').hidden=true;if(ENDS[endKey].final){freeRock();return}if(G.mode==='summit')descend(ENDS[endKey].cont);grab()}
+function pushAgain(){if(!S.freed)return;S.freed=0;G.mode='summit';G.sumT=0;addLog('벽은 무너졌다. 그래도 나는 다시 돌을 고른다.');say('이번에는 내가 고른 오르막이다.',false);descend(false);save();renderTitle(true);grab()}
+function freeRock(){S.freed=Date.now();S.auto=false;G.mode='freed';G.pendModal=null;S.alt=summit();G.vm=0;G.manPose='stand';G.manU=pushU();G.wx={k:'clear',t:9999,max:9999};G.ev=null;
+ addLog('벽을 부쉈다. 돌은 정상에 있다. 더는 굴러가지 않는다.');save();renderTitle(true);$('title').hidden=false}
+function shatter(done){const c=$('shatter'),x=c.getContext('2d'),w=innerWidth,h=innerHeight,d=Math.min(2,devicePixelRatio||1);c.width=w*d;c.height=h*d;c.hidden=false;x.setTransform(d,0,0,d,0,0);G.shat=1;
+ const cx=w*.5,cy=h*.45,N=13,R=Math.hypot(w,h),rays=[];
+ for(let i=0;i<N;i++){const a=i/N*TAU+(hash(i+.7)-.5)*.35,pts=[[cx,cy]];let rr=0;while(rr<R){rr+=24+hash(i*9+rr)*46;const j=(hash(i*3+rr*.1)-.5)*.16;pts.push([cx+Math.cos(a+j)*rr,cy+Math.sin(a+j)*rr])}rays.push(pts)}
+ const ringR=[40,95,170,270,400,560,760,1000,1300],at=(ray,r)=>{for(let k=1;k<ray.length;k++)if(Math.hypot(ray[k][0]-cx,ray[k][1]-cy)>=r)return ray[k];return ray[ray.length-1]};
+ const shards=[];for(let i=0;i<N;i++)for(let k=0;k<ringR.length;k++){const r0=k?ringR[k-1]:0,r1=ringR[k],A=rays[i],B=rays[(i+1)%N];
+  const p=[k?at(A,r0):[cx,cy],at(A,r1),at(B,r1)];if(k)p.push(at(B,r0));const mx=p.reduce((s,q)=>s+q[0],0)/p.length,my=p.reduce((s,q)=>s+q[1],0)/p.length;
+  shards.push({p,mx,my,vx:(mx-cx)*.6+(hash(i+k*7)-.5)*120,vy:-80-hash(k+i*5)*160,va:(hash(i*k+3)-.5)*4,delay:.05*k+hash(i+k)*.15})}
+ const ink=getComputedStyle(document.documentElement).getPropertyValue('--ink').trim()||'#111',bg=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#f6f5f0';
+ sfx('fall');let t0=performance.now(),hits=0;const crackT=[.0,.45,.9];
+ const step=now=>{const t=(now-t0)/1000;x.clearRect(0,0,w,h);
+  if(t<1.5){while(hits<crackT.length&&t>=crackT[hits]){hits++;sfx(hits<3?'hurt':'fall');document.body.style.transform='translate('+((hash(hits)-.5)*16)+'px,'+((hash(hits+5)-.5)*12)+'px)';setTimeout(()=>{document.body.style.transform=''},90)}
+   const reach=R*Math.min(1,hits/3)*Math.min(1,(t-(crackT[hits-1]||0))*3+.2*hits);x.strokeStyle=ink;x.lineCap='round';
+   for(const ray of rays){x.lineWidth=2.4;x.beginPath();x.moveTo(cx,cy);for(const q of ray){if(Math.hypot(q[0]-cx,q[1]-cy)>reach)break;x.lineTo(q[0],q[1])}x.stroke()}
+   x.lineWidth=1.3;for(const r of ringR){if(r>reach*.8)break;x.beginPath();for(let i=0;i<=N;i++){const q=at(rays[i%N],r);i?x.lineTo(q[0],q[1]):x.moveTo(q[0],q[1])}x.stroke()}
+   requestAnimationFrame(step);return}
+  if(!G.shBoom){G.shBoom=1;sfx('gong');$('endscr').hidden=true}
+  const u=t-1.5;let alive=0;
+  for(const s of shards){const v=Math.max(0,u-s.delay),dx=s.vx*v,dy=s.vy*v+700*v*v,an=s.va*v;if(s.my+dy<h+300)alive++;
+   x.save();x.translate(s.mx+dx,s.my+dy);x.rotate(an);x.beginPath();s.p.forEach((q,i)=>{const X=q[0]-s.mx,Y=q[1]-s.my;i?x.lineTo(X,Y):x.moveTo(X,Y)});x.closePath();
+   x.fillStyle=ink;x.fill();x.strokeStyle=bg;x.lineWidth=1.5;x.stroke();x.restore()}
+  if(u<.25){x.globalAlpha=1-u/.25;x.fillStyle=bg;x.fillRect(0,0,w,h);x.globalAlpha=1}
+  if(alive&&u<3){requestAnimationFrame(step);return}
+  c.hidden=true;G.shBoom=0;done()};
+ setTimeout(()=>{},0);requestAnimationFrame(step)}
 function openModal(bonus){$('mT').textContent=mountName(S.rock);$('mQ').textContent=fmtM(summit())+'. '+pick(SUM_LINE[tier()]);
  $('mS').innerHTML=`<dt>정상 보너스</dt><dd>₯ ${fmt(bonus)}</dd><dt>정상 도달</dt><dd>${S.summits}회</dd><dt>기억 보너스</dt><dd>모든 수입 +${Math.round((memory()-1)*100)}%</dd>`;
  $('mN').textContent='다음 산: '+(S.rock+1>LAST?'이세계 · ':'')+mountName(S.rock+1)+' '+fmtM(nextSummit())+' · 돌이 커지고 1m당 수입도 커진다. 몸과 인부도 단련된다.';
@@ -1084,7 +1147,9 @@ function hud(){
  setT($('hpT'),fmt(Math.max(0,S.hp))+' / '+fmt(mh));setW($('hpB'),Math.max(0,S.hp/mh*100));
  $('hpBar').classList.toggle('low',S.hp<mh*.25&&G.mode==='push');
  let st;
- if(G.mode==='summit')st='정상';
+ setT($('pushL'),G.mode==='freed'?'돌을 다시 민다':'밀기');setT($('pushS'),G.mode==='freed'?'두 번 누르면 순환이 다시 시작된다':'꾹 누르기 · 스페이스, ↑, W');
+ if(G.mode==='freed')st='돌은 정상에 있다. 더는 굴러가지 않는다.';
+ else if(G.mode==='summit')st='정상';
  else if(G.mode==='fall')st=G.manPose==='down'?(G.grip?'쓰러졌다 — 인부들이 돌을 붙잡았다':'쓰러졌다 — 돌이 굴러 내려간다'):'돌이 다시 굴러 내려간다';
  else if(G.mode==='walk')st='돌을 향해 걷는다';
  else if(G.inj>0)st='부상 — 미는 힘이 반으로';
@@ -1097,12 +1162,14 @@ function hud(){
  const e=G.ev,eb=$('ev');setHid(eb,!e);
  if(e){const E=EV[e.k];setT($('evN'),E.n);setT($('evD'),e.k==='meal'&&e.phase==='on'?'인부 힘 ×2':E.d);setW($('evB'),Math.max(0,e.t/e.max*100));
   const btn=$('evBtn');setHid(btn,!(e.k==='meal'&&e.phase==='offer'));if(!btn.hidden){btn.textContent='새참 내기 ₯ '+fmt(e.cost);btn.disabled=S.money<e.cost}}
- setT($('achN'),achCount()+'/'+ACH.length);setT($('pcN'),cardCount());setHid($('achDot'),!G.newAch);setHid($('pcDot'),!G.newCards);
+ setT($('achN'),achCount()+'/'+ACH.length);setT($('pcN'),cardCount());setHid($('achDot'),!G.newAch);setHid($('hardB'),!S.hard);setHid($('pcDot'),!G.newCards);
  G.shopN=(G.shopN||0)+1;if(G.shopN%3===0)refreshShop();
 }
 
 /* ---------- 입력 ---------- */
-function press(on){if(on){audio();if(!G.press){G.press=true;G.pt=0;const ph=(G.time%BEAT)/BEAT;push(Math.min(ph,1-ph)*BEAT<.09)}}else G.press=false;$('push').classList.toggle('on',G.press)}
+let againArm=0;
+function press(on){if(on&&G.mode==='freed'){if(Date.now()-againArm<3000){againArm=0;pushAgain()}else{againArm=Date.now();toast('한 번 더 누르면 돌을 다시 민다. 순환이 다시 시작된다.')}return}
+ if(on){audio();if(!G.press){G.press=true;G.pt=0;const ph=(G.time%BEAT)/BEAT;push(Math.min(ph,1-ph)*BEAT<.09)}}else G.press=false;$('push').classList.toggle('on',G.press)}
 const grab=()=>{try{window.focus();$('fig').focus({preventScroll:true})}catch(x){}};
 for(const el of[$('push'),$('fig')]){el.addEventListener('pointerdown',e=>{e.preventDefault();grab();press(true)});el.addEventListener('contextmenu',e=>e.preventDefault())}
 addEventListener('pointerup',()=>press(false));addEventListener('pointercancel',()=>press(false));addEventListener('blur',()=>press(false));
@@ -1118,15 +1185,16 @@ document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.cl
  else if(ds.amt){G.amt=ds.amt==='max'?'max':+ds.amt;document.querySelectorAll('[data-amt]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
  else if(ds.t){document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const p of['body','tool','crew','rock','soul'])$('p-'+p).hidden=p!==ds.t;refreshShop()}
  else if(b.id==='tAuto')S.auto=!S.auto;
+ else if(b.id==='tSpec')S.spec=S.spec===false;
  else if(b.id==='tSnd')S.snd=!S.snd;
  else if(b.id==='tBgm'){S.bgm=!S.bgm;audio()}
  else if(b.id==='tBuy')S.autoBuy=!S.autoBuy;
  else if(b.id==='reborn'){if(Date.now()-rebornArm<3000){rebornArm=0;rebirth()}else if(rebirthGain()>=1){rebornArm=Date.now();b.textContent='정말 모두 잊는가? 3초 안에 한 번 더'}}
- else if(b.id==='reset'){if(Date.now()-resetArm<3000){try{localStorage.removeItem(KEY)}catch(x){}const keep={ach:S.ach,cards:S.cards,ui:S.ui,snd:S.snd,bgm:S.bgm,vol:S.vol};S=newState();Object.assign(S,keep);G=newG();G.manU=pushU();addLog('돌이 있다. 산이 있다. 그리고 당신이 있다.');b.textContent='처음부터 다시';resetArm=0}
+ else if(b.id==='reset'){if(Date.now()-resetArm<3000){try{localStorage.removeItem(KEY)}catch(x){}const keep={ach:S.ach,cards:S.cards,ui:S.ui,snd:S.snd,bgm:S.bgm,vol:S.vol,hard:S.hard};S=newState();Object.assign(S,keep);G=newG();G.manU=pushU();addLog('돌이 있다. 산이 있다. 그리고 당신이 있다.');b.textContent='처음부터 다시';resetArm=0}
   else{resetArm=Date.now();b.textContent='정말 처음부터? 3초 안에 한 번 더';setTimeout(()=>{b.textContent='처음부터 다시'},3000)}}
  refreshShop()});
 $('evBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('evBtn').addEventListener('click',buyMeal);
-for(const k of['happy','crew','let','go'])$('e-'+k).addEventListener('click',()=>chooseEnd(k));$('esGo').addEventListener('click',closeEnd);
+for(const k of['happy','crew','let','go','wall'])$('e-'+k).addEventListener('click',()=>chooseEnd(k));$('esGo').addEventListener('click',closeEnd);
 $('mSame').addEventListener('click',()=>descend(false));
 $('mBig').addEventListener('click',()=>descend(true));
 
@@ -1151,6 +1219,7 @@ const ACH=[
  {id:'e_let',g:'end',n:'내려놓음',d:'에베레스트에서 돌을 내려놓는다.',t:'tick',f:()=>!!S.endings.let},
  {id:'e_crew',g:'end',n:'모두의 돌',d:'에베레스트에서 돌을 인부들에게 맡긴다.',t:'tick',f:()=>!!S.endings.crew},
  {id:'e_happy',g:'end',n:'행복한 시시포스',d:'마음이 행복한 채로 에베레스트에서 웃으며 다시 민다.',t:'tick',f:()=>!!S.endings.happy},
+ {id:'e_wall',g:'end',n:'벽 너머',d:'어려움으로 에베레스트에 올라 벽을 부순다.',t:'tick',f:()=>!!S.endings.wall},
  {id:'e_go',g:'end',n:'산 너머',d:'에베레스트 너머 이세계로 간다.',t:'tick',f:()=>!!S.endings.go},
  {id:'c_empty',ch:1,n:'빈손',d:'한 생에서 아무것도 사지 않고 뒷동산 정상에 오른다.',t:'sum',f:c=>lfBuys()===0},
  {id:'c_nobody',ch:1,n:'맨몸',d:'몸을 한 번도 강화하지 않고 관악산 정상에 오른다.',t:'sum',f:c=>c.r>=2&&S.lf.body===0},
@@ -1159,6 +1228,8 @@ const ACH=[
  {id:'c_notool',ch:1,n:'도구 없이',d:'도구를 하나도 사지 않고 한라산 정상에 오른다.',t:'sum',f:c=>c.r>=8&&S.lf.tool===0},
  {id:'c_nofall',ch:1,n:'꺾이지 않는 무릎',d:'한 생에서 한 번도 쓰러지지 않고 백두산 정상에 오른다.',t:'sum',f:c=>c.r>=9&&S.lf.fall===0},
  {id:'c_noWill',ch:1,n:'고행',d:'의지 없이 에베레스트 정상에 오른다.',t:'sum',f:c=>c.r>=LAST&&!S.up.will},
+ {id:'h_bd',ch:1,n:'무거운 돌',d:'어려움으로 백두산 정상에 오른다.',t:'sum',f:c=>S.hard&&c.r>=9},
+ {id:'h_ev',ch:1,n:'더 무거운 하늘',d:'어려움으로 에베레스트 정상에 오른다.',t:'sum',f:c=>S.hard&&c.r>=LAST},
  {id:'c_first',ch:1,n:'한 번의 생',d:'환생하지 않고 에베레스트 정상에 오른다.',t:'sum',f:c=>c.r>=LAST&&S.rebirths===0},
  {id:'c_speed',ch:1,n:'기억하는 다리',d:'한 생을 시작하고 15분 안에 에베레스트 정상에 오른다.',t:'sum',f:c=>c.r>=LAST&&S.play-S.lf.t0<900},
  {id:'c_snow',ch:1,n:'눈길',d:'눈 오는 날 정상에 오른다 (에베레스트 말고).',t:'sum',f:c=>c.wx==='snow'&&c.r!==LAST},
@@ -1249,12 +1320,18 @@ $('vol').addEventListener('input',e=>{S.vol=(+e.target.value)/100;audio();$('vol
 let newArm=0;
 const titleOpen=()=>!$('title').hidden;
 function startGame(){audio();$('title').hidden=true;arrive();G.lastPush=G.time;grab();sfx('buy')}
-function renderTitle(had){$('tGo').textContent=had?'이어하기':'시작하기';$('tNew').hidden=!had;
- $('tInfo').textContent=had?(isekai()?'이세계 · ':'')+mountName(S.rock)+' · 깨달음 '+S.ppTotal+' · 업적 '+achCount()+'/'+ACH.length+' · 엽서 '+cardCount()+'장':'뒷동산에서 시작한다. 돌은 이미 거기 있다.'}
+const hadSave=()=>S.total>0||S.rock>0||S.ppTotal>0;
+function renderTitle(had){$('tAgain').hidden=!S.freed;$('tGo').textContent=S.freed?'돌 곁에 머문다':had?(S.hard?'이어하기 (어려움)':'이어하기'):'시작하기';$('tNew').hidden=!had;
+ $('tInfo').textContent=S.freed?'순환을 끝냈다 · 어려움 · 에베레스트 · 엔딩 '+endCount()+'/'+endTotal()+' · 업적 '+achCount()+'/'+ACH.length:had?(S.hard?'어려움 · ':'')+(isekai()?'이세계 · ':'')+mountName(S.rock)+' · 깨달음 '+S.ppTotal+' · 업적 '+achCount()+'/'+ACH.length+' · 엽서 '+cardCount()+'장':'뒷동산에서 시작한다. 돌은 이미 거기 있다.'}
 $('tGo').addEventListener('click',startGame);
-$('tNew').addEventListener('click',()=>{const b=$('tNew');if(Date.now()-newArm<3000){newArm=0;const keep={ach:S.ach,cards:S.cards,snd:S.snd,bgm:S.bgm,vol:S.vol,ui:S.ui};S=newState();Object.assign(S,keep);G=newG();G.manU=pushU();
-  addLog('돌이 있다. 산이 있다. 그리고 당신이 있다.');save();refreshShop();renderTitle(false);startGame()}
+$('tAgain').addEventListener('click',()=>{startGame();pushAgain()});
+function freshStart(hard){const keep={ach:S.ach,cards:S.cards,snd:S.snd,bgm:S.bgm,vol:S.vol,ui:S.ui,endings:S.endings,seen:S.seen};S=newState();Object.assign(S,keep);S.hard=!!hard;G=newG();G.manU=pushU();
+  addLog(hard?'돌이 유난히 무겁다. 산은 더 가파르다. 그래도 당신이 있다.':'돌이 있다. 산이 있다. 그리고 당신이 있다.');save();refreshShop();renderTitle(false);startGame()}
+let hardArm=0;
+$('tNew').addEventListener('click',()=>{const b=$('tNew');if(Date.now()-newArm<3000){newArm=0;freshStart(false)}
  else{newArm=Date.now();b.textContent='정말? 업적과 엽서는 남는다';setTimeout(()=>{b.textContent='새로 시작'},3000)}});
+$('tHard').addEventListener('click',()=>{const b=$('tHard');if(!hadSave()||Date.now()-hardArm<3000){hardArm=0;freshStart(true)}
+ else{hardArm=Date.now();b.textContent='지금 진행이 지워진다. 한 번 더';setTimeout(()=>{b.textContent='어려움으로 시작'},3000)}});
 
 /* ---------- 안내 ---------- */
 const pct=v=>Math.round(v*100)+'%';
@@ -1271,7 +1348,7 @@ const GUIDE=[
   now:()=>'지금 '+WX[G.wx.k].n+(G.wx.k==='clear'?'':' — '+WX[G.wx.k].d)},
  {id:'event',n:'이벤트',b:'<p>30~75초마다 산에서 일이 생긴다. <b>순풍</b> 미는 힘 ×2 · <b>금맥</b> 수입 ×3 · <b>나그네</b> 동전을 던져 준다 · <b>새참</b> 돈을 내면 인부 힘 ×2 · <b>긴 밤</b> 체력 소모 절반, 화면이 뒤집힌다.</p><p>진행 중인 이벤트는 화면 오른쪽 위에 남은 시간과 함께 뜬다.</p>',
   now:()=>G.ev?'지금 '+EV[G.ev.k].n+' · '+Math.ceil(G.ev.t)+'초 남음':'지금 일어나는 일은 없다'},
- {id:'mount',n:'산과 돌',b:'<p>정상에 오르면 보너스를 받고, <b>같은 산 다시</b>나 <b>다음 산으로</b>를 고른다. 다음 산은 돌이 무겁고 1m당 수입과 물가도 함께 오른다. 몸과 인부도 그만큼 단련된다.</p><p>뒷동산부터 에베레스트 8,848.86m까지 실제 산이 이어지고, 그 너머는 끝없는 이세계다. 비탈 중간의 돌무더기는 쓰러졌을 때 돌이 멈추는 곳이다.</p>',
+ {id:'mount',n:'산과 돌',b:'<p>정상에 오르면 보너스를 받고, <b>같은 산 다시</b>나 <b>다음 산으로</b>를 고른다. 다음 산은 돌이 무겁고 1m당 수입과 물가도 함께 오른다. 몸과 인부도 그만큼 단련된다.</p><p>앞 산과 높이가 비슷한 산은 대신 더 <b>험준하다</b>. 높이 차이가 작을수록 돌이 더 무거워져서, 높이가 비슷한 히말라야 봉우리들도 하나하나 넘어야 한다. 돌 탭에서 험준함을 볼 수 있다.</p><p><b>어려움</b>으로 시작하면 돌무더기가 없어서 쓰러지면 돌이 맨 아래 출발점까지 굴러간다. 팔 강화로 느는 힘이 보통보다 적다. 돌이 1.4배 무겁고 수입은 0.8배다. 더 미끄러지고, 더 지치고, 더 다치고, 인부는 덜 붙잡고, 마음은 더 빨리 꺼진다. 환생해도 어려움은 그대로 이어진다.</p><p>뒷동산부터 에베레스트 8,848.86m까지 실제 산이 이어지고, 그 너머는 끝없는 이세계다. 비탈 중간의 돌무더기는 쓰러졌을 때 돌이 멈추는 곳이다.</p>',
   now:()=>mountName(S.rock)+' '+fmtM(summit())+' · 1m당 ₯'+fmt(mpm())+' · 쉴 때 미끄럼 '+fmtLen(slip())+'/초'},
  {id:'crew',n:'인부',b:'<p>인부는 뒤에서 쉬지 않고 밀고, 당신이 쉴 때 돌을 붙잡는다. 같은 종류가 10·25·50·100·200·400·800·1600명이 될 때마다 그 종류의 힘이 두 배가 된다.</p><p>내가 쓰러졌을 때 인부들이 돌을 붙잡을지는 확률이다. 1명이면 약 11%, 10명 37%, 50명 61%, 100명 72%, 200명 83%, 500명 이상이면 최대 97%. 인부 힘이 그 산의 경사를 버티기에 모자라면 확률이 깎인다.</p><p>더 강한 인부는 더 높은 산에 닿으면 드러난다. 인부 수만큼 화면에 무리가 늘어선다.</p>',
   now:()=>'인부 '+fmt(crewTot())+'명 · 함께 초당 '+fmtLen(autoV())+' · 쓰러질 때 붙잡을 확률 '+Math.round(gripP()*100)+'%'},
@@ -1315,6 +1392,7 @@ function offline(ms){const sec=Math.min(ms/1000,(8+2*S.up.tent)*3600),av=autoV()
  toast('자리를 비운 '+Math.round(sec/60)+'분 동안 인부들이 ₯'+fmt(gain)+'을 벌었다.')}
 buildShop();
 const had=load();
+if(S.freed){S.alt=summit();G.mode='freed'}
 if(!had)addLog('돌이 있다. 산이 있다. 그리고 당신이 있다.');
 S.alt=Math.min(S.alt,summit()*.999);S.hp=Math.min(Math.max(S.hp,maxHp()*.35),maxHp());
 G.manU=pushU();G.cam=S.alt*ppm();
