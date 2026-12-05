@@ -38,7 +38,7 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 </style>
 <header class="top">
   <div><h1>시시포스의 돌<small class="hardB" id="hardB" hidden>어려움</small></h1><div class="sub">밀어 올리고, 굴러 떨어지고, 다시 민다.</div></div>
-  <div class="meta"><button data-open="achm">업적 <span id="achN" class="num"></span><i class="dot" id="achDot" hidden></i></button><button data-open="album">엽서첩 <span id="pcN" class="num"></span><i class="dot" id="pcDot" hidden></i></button><button data-open="guide">안내</button></div>
+  <div class="meta"><button data-open="achm">업적 <span id="achN" class="num"></span><i class="dot" id="achDot" hidden></i></button><button data-open="album">엽서첩 <span id="pcN" class="num"></span><i class="dot" id="pcDot" hidden></i></button><button data-open="rankm" id="mRank">랭킹</button><button data-open="guide" id="mGuide">안내</button><button data-open="setm" id="mSet">설정</button></div>
   <div class="purse"><b class="num">₯ <span id="money">0</span></b><small class="num" id="rate">초당 +0</small></div>
 </header>
 
@@ -66,30 +66,59 @@ button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pushb{height:76px;border:0;border-top:1.5px solid var(--ink);background:var(--ink);color:var(--bg);font-size:20px;font-weight:600;user-select:none;-webkit-user-select:none;touch-action:none;display:flex;align-items:center;justify-content:center;gap:12px}
 .pushb small{font-size:13px;font-weight:400;opacity:.7}
 .pushb.on{background:var(--bg);color:var(--ink)}
+.pushb{position:relative;overflow:hidden}.pushb>span,.pushb>small{position:relative;z-index:1}#beatC{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .probe{display:none;color:var(--mid)}
 .ev{position:absolute;right:16px;top:14px;width:min(290px,42%);background:var(--bg);border:1.5px solid var(--ink);padding:10px 12px;display:grid;gap:6px;pointer-events:none;box-shadow:4px 4px 0 var(--ink)}
 .ev[hidden]{display:none}.ev b{font-family:"Nanum Myeongjo",serif;font-size:19px;font-weight:800}
 .ev p{margin:0;font-size:13px;color:var(--mid)}.ev .track{height:6px}
 .ev button{pointer-events:auto;min-height:40px;font-size:14px;font-weight:600;background:var(--ink);color:var(--bg)}.ev button:disabled{opacity:.4}
-@media(max-width:600px){.ev{left:16px;right:16px;top:auto;bottom:52px;width:auto;padding:6px 10px;gap:4px}.ev b{font-size:16px}.ev p{font-size:12px}}
+@media(max-width:600px){.ev{padding:6px 10px;gap:4px}.ev b{font-size:16px}.ev p{font-size:12px}}
+.bot{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;flex-direction:column;align-items:center;gap:6px;z-index:3;pointer-events:none}
+.bot .st{position:static;left:auto;bottom:auto;transform:none}
+.boss{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:min(640px,calc(100% - 28px));display:grid;gap:7px;z-index:3;pointer-events:none}
+.boss .bb{position:relative;padding:0 14px;pointer-events:auto;cursor:help}
+.boss .lb{display:flex;justify-content:center;align-items:baseline;gap:12px;margin-bottom:4px;font-family:"Nanum Myeongjo",serif;font-weight:800;font-size:16px;letter-spacing:.14em;text-shadow:0 0 3px var(--bg),0 0 3px var(--bg),0 0 7px var(--bg),0 0 7px var(--bg)}
+.boss .lb b{font-family:inherit;font-size:13px;font-weight:700;letter-spacing:.02em}
+.boss .track{height:15px;border:2px solid var(--ink);background:var(--bg);box-shadow:0 0 0 2px var(--bg),0 0 0 3.5px var(--ink)}
+.boss .thin .track{height:9px}
+.boss .track .tr{background:var(--mid);opacity:.55;transition:transform .7s ease-out .35s}
+.boss .bb::before,.boss .bb::after{content:"";position:absolute;bottom:4.5px;width:10px;height:10px;background:var(--ink);transform:rotate(45deg);box-shadow:0 0 0 2px var(--bg)}
+.boss .bb::before{left:0}.boss .bb::after{right:0}.boss .thin::before,.boss .thin::after{bottom:1.5px;width:9px;height:9px}
+#fig .hud,#fig>.ev{top:calc(var(--bh,0px) + 14px)}
+.fig.narrow .hud{width:calc(56% - 22px)}.fig.narrow>.ev{width:calc(44% - 22px)}
+.bot .ev p{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bot .ev{gap:2px}
+.bot .ev{position:static;left:auto;right:auto;top:auto;bottom:auto;width:100%;box-shadow:3px 3px 0 var(--ink)}
+.coach{width:100%;background:var(--ink);color:var(--bg);padding:10px 12px;display:flex;gap:12px;align-items:center;pointer-events:auto;box-shadow:3px 3px 0 var(--mid)}
+.coach[hidden]{display:none}.coach .cn{flex:1;min-width:0}.coach b{font-size:11px;letter-spacing:.1em;opacity:.75;font-weight:600}
+.coach p{margin:2px 0 0;font-size:14px;line-height:1.45;word-break:keep-all}
+.coach .cb{display:flex;flex-direction:column;gap:5px;flex:none}
+.coach button{background:transparent;color:var(--bg);border:1.5px solid var(--bg);font-size:12px;min-height:30px;padding:0 12px;white-space:nowrap}
+.coach #coachNext{background:var(--bg);color:var(--ink);font-weight:700}
+.tut-hi{outline:3px solid var(--ink);outline-offset:3px;animation:tutP 1s ease-in-out infinite}
+@keyframes tutP{50%{outline-offset:8px}}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.stage{border-right:0;border-bottom:1.5px solid var(--ink)}.fig{min-height:54vh}}
 </style>
 <main class="wrap">
   <section class="stage">
     <div class="fig" id="fig" tabindex="0">
       <canvas id="cv" aria-label="돌을 산 위로 미는 스틱맨"></canvas>
+      <div class="boss" id="vit">
+        <div id="hpBar" class="bb" data-g="hp"><div class="lb">체력<b class="num" id="hpT">100 / 100</b></div><div class="track"><i class="tr" id="hpR" style="transform:scaleX(1)"></i><i id="hpB" style="transform:scaleX(1)"></i></div></div>
+        <div id="hapBar" class="bb thin" data-g="hap"><div class="lb">마음<b class="num" id="hapT">견딤</b></div><div class="track"><i id="hapB"></i></div></div>
+      </div>
       <div class="hud" id="hud">
         <div class="hh"><span class="grip" id="hudGrip" tabindex="0" role="button" aria-label="상태창 옮기기 (끌기, 방향키, 두 번 누르면 원래 자리)" title="끌어서 옮기기 · 두 번 누르면 원래 자리"></span><button type="button" id="hudOp">밝기 100%</button><button type="button" id="hudMin">접기</button></div>
         <div class="lb mtl" data-g="mount"><b id="mtN">뒷동산</b><small id="mtI"></small></div>
         <div class="lb wxl" data-g="weather">날씨<b id="wxT">맑음</b><small id="wxD"></small></div>
         <div data-g="mount"><div class="lb">고도<b class="num" id="altT">0 / 100 m</b></div><div class="track" id="altTrack"><i id="altB"></i></div></div>
-        <div id="hpBar" data-g="hp"><div class="lb">체력<b class="num" id="hpT">100 / 100</b></div><div class="track"><i id="hpB" style="transform:scaleX(1)"></i></div></div>
-        <div data-g="hap"><div class="lb">마음<b class="num" id="hapT">견딤</b></div><div class="track"><i id="hapB"></i></div></div>
       </div>
       <div class="ev" id="ev" hidden><b id="evN"></b><p id="evD"></p><div class="track"><i id="evB"></i></div><button id="evBtn" hidden></button></div>
-      <div class="st" id="st">꾹 눌러서 돌을 밀어라</div>
+      <div class="bot" id="bot">
+        <div class="coach" id="coach" hidden><div class="cn"><b id="coachN"></b><p id="coachT"></p></div><div class="cb"><button type="button" id="coachNext" hidden>다음</button><button type="button" id="coachSkip">건너뛰기</button></div></div>
+        <div class="st" id="st">꾹 눌러서 돌을 밀어라</div>
+      </div>
     </div>
-    <button class="pushb" id="push"><span id="pushL">밀기</span> <small id="pushS">꾹 누르기 · 스페이스, ↑, W</small></button>
+    <button class="pushb" id="push"><canvas id="beatC" aria-hidden="true"></canvas><span id="pushL">밀기</span> <small id="pushS">꾹 누르기 · 스페이스, ↑, W</small></button>
     <span class="probe" id="pm"></span>
   </section>
 
@@ -134,7 +163,7 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
       <button role="tab" data-t="soul" aria-selected="false">환생</button>
     </nav>
     <div class="pane" id="p-body">
-      <p class="hint">밀 때마다 체력이 깎이고, 가끔 다친다. 쉬면 회복하지만 돌이 미끄러진다. 체력이 바닥나면 쓰러지고 돌은 아래 돌무더기까지 굴러간다. 날씨가 바뀌고, 가끔 산에서 일이 생긴다. 가슴 앞 고리가 조여드는 순간에 맞춰 누르면 두 배로 민다. 마음이 밝을수록 힘과 수입이 오른다. 자세한 건 위의 안내에서.</p>
+      <p class="hint">밀 때마다 체력이 깎이고, 가끔 다친다. 쉬면 회복하지만 돌이 미끄러진다. 체력이 바닥나면 쓰러지고 돌은 아래 돌무더기까지 굴러간다. 날씨가 바뀌고, 가끔 산에서 일이 생긴다. 밀기 버튼의 하얀 원이 가운데로 모이는 순간 누르면 1.6배로 민다. 마음이 밝을수록 힘과 수입이 오른다. 자세한 건 위의 안내에서.</p>
       <div id="bodyList"></div>
     </div>
     <div class="pane" id="p-tool" hidden>
@@ -150,10 +179,8 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
     </div>
     <div class="pane" id="p-rock" hidden>
       <dl class="stats" id="rockStats"></dl>
-      <div class="tog"><button id="tAuto"></button><button id="tSpec"></button><button id="tSnd"></button><button id="tBgm"></button><label class="vol" for="vol">음량 <input type="range" id="vol" min="0" max="100" step="5"><span id="volT" class="num"></span></label></div>
-      <h3 class="dh">돌의 일기</h3>
+            <h3 class="dh">돌의 일기</h3>
       <ul class="log" id="log"></ul>
-      <button class="danger" id="reset">처음부터 다시</button>
     </div>
     <div class="pane" id="p-soul" hidden>
       <p class="hint">레테의 물을 마시면 돈, 몸, 도구, 인부, 돌이 모두 처음으로 돌아간다. 대신 이번 생에 가 본 가장 높은 산만큼 깨달음을 얻는다 (월악산부터, 높이 갈수록 크게). 깨달음은 모은 것 1개마다 모든 수입 +3%, 그리고 아래 영구 강화에 쓴다.</p>
@@ -175,6 +202,20 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
 .mb .pri{background:var(--ink);color:var(--bg);font-weight:600}
 .modal.pop{z-index:40}
 .card.wide{max-width:980px;max-height:90vh;overflow:auto}.card.wide h2{font-size:36px}
+.card.rk{max-width:620px}
+.rkn{display:flex;gap:8px;align-items:center;margin:12px 0 14px;flex-wrap:wrap}.rkn label{font-weight:700;font-size:14px}
+.rkn input{flex:1;min-width:140px;font:inherit;font-size:16px;padding:8px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.rkn button{background:var(--ink);color:var(--bg);padding:0 14px;min-height:40px;white-space:nowrap}
+.rkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1.5px solid var(--ink)}
+.rkt button{border:0;border-left:1.5px solid var(--ink);background:var(--bg);font-size:13px;min-height:40px;padding:0 6px}.rkt button:first-child{border-left:0}
+.rkt button[aria-selected=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.rkl{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--soft)}
+.rkl li{display:grid;grid-template-columns:2.6em minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:8px 6px;border-bottom:1px solid var(--soft)}
+.rkl li .n{font-family:"Nanum Myeongjo",serif;font-weight:800;text-align:right}.rkl li b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.rkl li .v{white-space:nowrap;font-variant-numeric:tabular-nums}
+.rkl li.me{background:var(--ink);color:var(--bg)}.rkl li:nth-child(-n+3) .n{font-size:18px}
+.rkl .empty{display:block;color:var(--mid);text-align:center;padding:22px 0}
+.rkme{margin:10px 0 0;font-weight:600}
 .mh{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.mh button{padding:0 18px;background:var(--bg)}
 .agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px;margin-top:14px}
 .pc{padding:0;display:grid;background:var(--bg);text-align:left;min-height:0}.pc:not(:disabled):hover{outline:3px solid var(--ink)}
@@ -188,8 +229,8 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
 .tin{text-align:center;width:min(540px,100%);background:var(--bg);word-break:keep-all;padding:36px 28px;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--ink)}
 .tin h1{font-size:clamp(40px,8.5vw,80px);margin:0 0 14px;white-space:nowrap}
 .tq{font-family:"Nanum Myeongjo",serif;font-size:18px;margin:0 0 26px}
-.tb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tb button{background:var(--bg);font-weight:600}.tb button:hover{background:var(--ink);color:var(--bg)}
-.tb #tNew,.tb #tHard,.tb #tAgain{grid-column:span 3;white-space:nowrap}.tb #tNew:not([hidden])+#tHard{grid-column:span 3}
+.tb{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.tb button{background:var(--bg);font-weight:600}.tb button:hover{background:var(--ink);color:var(--bg)}
+.tb #tNew,.tb #tHard,.tb #tAgain{grid-column:1/-1;white-space:nowrap}.tb #tNew:not([hidden])+#tHard{grid-column:1/-1}
 .tb .pri{grid-column:1/-1;background:var(--ink);color:var(--bg);font-size:20px;min-height:60px}.tb #tNew{grid-column:1/-1;font-weight:400;color:var(--mid);border-color:var(--mid)}
 .tin .ds{margin:14px 0 0}
 @media(max-width:600px){.meta{order:3;width:100%}.meta button{flex:1}}
@@ -238,6 +279,23 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
 <div class="modal pop" id="guide" hidden role="dialog" aria-modal="true" aria-labelledby="gT">
   <div class="card wide"><div class="mh"><h2 id="gT">안내</h2><button data-close="guide">닫기</button></div><p class="ds">각 항목 맨 위 줄은 지금 내 상태다.</p><div class="gwrap"><nav class="gnav" id="gNav"></nav><div class="gbody" id="gBody"></div></div></div>
 </div>
+<div class="modal pop" id="setm" hidden role="dialog" aria-modal="true" aria-labelledby="setT">
+  <div class="card"><div class="mh"><h2 id="setT">설정</h2><button data-close="setm">닫기</button></div>
+    <h3 class="dh">소리</h3><div class="tog"><button id="tSnd"></button><button id="tBgm"></button><label class="vol" for="vol">음량 <input type="range" id="vol" min="0" max="100" step="5"><span id="volT" class="num"></span></label></div>
+    <h3 class="dh">진행</h3><div class="tog"><button id="tAuto"></button><button id="tSpec"></button><button id="tTut">처음 오르는 법 다시 보기</button></div>
+    <h3 class="dh">기록</h3><div class="tog"><button class="danger" id="reset">처음부터 다시</button><p class="ds" style="margin:0">돈, 몸, 도구, 인부, 돌, 깨달음이 모두 사라진다. 업적과 엽서는 남는다.</p></div>
+  </div>
+</div>
+<div class="modal pop" id="rankm" hidden role="dialog" aria-modal="true" aria-labelledby="rkT">
+  <div class="card wide rk"><div class="mh"><h2 id="rkT">랭킹</h2><button data-close="rankm">닫기</button></div>
+    <p class="ds" id="rkSt">연결하는 중…</p>
+    <form class="rkn" id="rkForm"><label for="rkNick">이름</label><input id="rkNick" maxlength="12" autocomplete="nickname" placeholder="랭킹에 보일 이름"><button type="submit" id="rkSave">저장하고 올리기</button></form>
+    <div class="rkt" role="tablist"><button type="button" role="tab" data-rb="everest" aria-selected="true">에베레스트 · 보통</button><button type="button" role="tab" data-rb="everest_hard" aria-selected="false">에베레스트 · 어려움</button><button type="button" role="tab" data-rb="isekai" aria-selected="false">이세계</button></div>
+    <p class="ds" id="rkDesc"></p>
+    <ol class="rkl" id="rkList"></ol>
+    <p class="rkme" id="rkMe"></p>
+  </div>
+</div>
 <div class="modal pop" id="achm" hidden role="dialog" aria-modal="true" aria-labelledby="achT">
   <div class="card wide"><div class="mh"><h2 id="achT">업적</h2><button data-close="achm">닫기</button></div><p class="ds" id="achInfo"></p><div id="achList"></div></div>
 </div>
@@ -254,7 +312,7 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
   <div class="tin">
     <h1>시시포스의 돌</h1>
     <p class="tq">돌은 언제나 다시 굴러 떨어진다. 그래도 민다.</p>
-    <div class="tb"><button id="tGo" class="pri">시작하기</button><button data-open="achm">업적</button><button data-open="album">엽서첩</button><button data-open="guide">안내</button><button id="tNew" hidden>새로 시작</button><button id="tHard">어려움으로 시작</button><button id="tAgain" hidden>돌을 다시 민다</button></div>
+    <div class="tb"><button id="tGo" class="pri">시작하기</button><button data-open="achm">업적</button><button data-open="album">엽서첩</button><button data-open="rankm">랭킹</button><button data-open="guide">안내</button><button id="tNew" hidden>새로 시작</button><button id="tHard">어려움으로 시작</button><button id="tAgain" hidden>돌을 다시 민다</button></div>
     <p class="ds" id="tHardInfo">어려움: 돌무더기가 없어 쓰러지면 맨 아래까지 굴러간다. 팔은 더디게 늘고, 돌은 1.4배 무겁고 수입은 0.8배. 더 지치고, 더 다치고, 인부는 덜 붙잡는다.</p>
     <p class="ds" id="tInfo"></p>
     <p class="ds">꾹 누르기 · 스페이스 · ↑ · W</p>
@@ -287,6 +345,10 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
  .hud .lb{font-size:11px}.hud .mtl b{font-size:15px}.hud .wxl small{display:none}.track{height:7px}
  .hh button{min-height:26px;padding:0 6px;font-size:11px}.grip{height:20px}
  .st{font-size:12px;bottom:6px;padding:3px 10px}
+ .bot{bottom:6px;width:calc(100% - 12px);gap:4px}
+ .boss{top:6px;gap:4px;width:calc(100% - 16px)}.boss .bb{padding:0 11px}.boss .lb{font-size:13px;margin-bottom:2px;letter-spacing:.1em}.boss .lb b{font-size:11px}.boss .track{height:10px;border-width:1.5px;box-shadow:0 0 0 1.5px var(--bg),0 0 0 2.5px var(--ink)}.boss .thin .track{height:6px}.boss .bb::before,.boss .bb::after{width:8px;height:8px;bottom:2px}.boss .thin::before,.boss .thin::after{width:7px;height:7px;bottom:.5px}
+ #fig .hud{top:calc(var(--bh,0px) + 8px)}
+ .coach{padding:7px 9px;gap:8px}.coach p{font-size:12.5px;line-height:1.4}.coach button{min-height:26px;padding:0 8px;font-size:11px}
  .ev{left:8px;right:8px;top:auto;bottom:34px;width:auto;padding:6px 10px;gap:3px;box-shadow:3px 3px 0 var(--ink)}.ev b{font-size:15px}.ev p{font-size:12px}
  .tabs button{font-size:14px;min-height:42px;padding:0 2px}
  .hint{padding:8px 12px;font-size:12px}
@@ -296,7 +358,7 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
  .card h2{font-size:36px}.card.wide h2{font-size:28px}
  .ends{grid-template-columns:1fr}
  .agrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .tin{padding:26px 16px;box-shadow:6px 6px 0 var(--ink)}.tb{grid-template-columns:repeat(3,1fr)}
+ .tin{padding:26px 16px;box-shadow:6px 6px 0 var(--ink)}.tb{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.tb button{padding:0 4px}
  .toast{bottom:calc(76px + env(safe-area-inset-bottom));font-size:13px}
 }
 /* 휴대폰 가로: 왼쪽 게임 + 아래 밀기, 오른쪽 상점 */
@@ -311,8 +373,31 @@ dl.stats dt{color:var(--mid)}dl.stats dd{margin:0;text-align:right;font-weight:6
  .hud{width:220px;left:8px;top:8px;padding:4px 8px 6px;gap:3px}.hud .lb{font-size:11px}.hud .wxl small{display:none}.track{height:6px}
  .hh button{min-height:24px;font-size:11px;padding:0 6px}.grip{height:18px}
  .ev{top:8px;right:8px;width:220px;padding:6px 10px}.ev p{display:none}
+ .bot{bottom:6px;gap:3px;width:min(460px,calc(100% - 12px))}.boss{top:5px;gap:3px;width:min(520px,calc(100% - 16px))}.boss .lb{font-size:12px;margin-bottom:1px}.boss .lb b{font-size:11px}.boss .track{height:8px}.boss .thin .track{height:5px}.boss .bb::before,.boss .bb::after{width:7px;height:7px;bottom:1px}.boss .thin::before,.boss .thin::after{bottom:0}
+ #fig .hud,#fig>.ev{top:calc(var(--bh,0px) + 6px)}.coach{padding:6px 9px}.coach p{font-size:12px}
  .row{padding:8px 12px}.hint{display:none}
  .modal{padding:8px}.card,.card.wide{max-height:calc(100dvh - 16px)}
+}
+/* 휴대폰(세로·가로): 상태 UI를 납작하게 줄여 게임 화면을 넓힌다 */
+@media (max-width:700px),(max-height:520px) and (orientation:landscape){
+ .boss{top:5px;gap:3px;width:min(520px,calc(100% - 14px))}
+ .boss .bb{display:grid;grid-template-columns:2.4em 1fr 5.6em;align-items:center;column-gap:7px;padding:0;line-height:1.15}
+ .boss .bb::before,.boss .bb::after{display:none}
+ .boss .lb{display:contents;font-size:12px;letter-spacing:.04em}
+ .boss .lb b{order:3;font-size:11px;text-align:right;white-space:nowrap}
+ .boss .track{order:2;height:8px;border-width:1.5px;box-shadow:0 0 0 1.5px var(--bg),0 0 0 2.5px var(--ink)}
+ .boss .thin .track{height:5px}
+ #fig .hud{width:min(212px,calc(58% - 12px));top:calc(var(--bh,0px) + 5px);left:6px;padding:3px 6px 5px;gap:2px}
+ #fig .hud .hh{position:absolute;right:4px;top:3px;margin:0;gap:3px}
+ #fig .hud .grip{flex:none;width:16px;height:16px}
+ #fig .hud .hh button{min-height:18px;padding:0 4px;font-size:10px}
+ #fig .hud .mtl{padding-right:108px;min-height:19px;align-items:center}.hud .mtl b{font-size:13px}.hud .mtl small{display:none}
+ .hud .lb{font-size:10px}.hud .wxl{font-size:10px}.hud .wxl b{font-weight:600}#fig .hud .track{height:5px}
+ .hud.min{width:auto}#fig .hud.min .mtl{padding-right:108px}
+ .bot{gap:3px}.st{font-size:11px;padding:2px 8px}
+ .coach{padding:6px 8px;gap:6px}.coach p{font-size:12px;line-height:1.35}.coach b{font-size:10px}.coach button{min-height:24px;font-size:11px;padding:0 7px}
+ #fig>.ev{top:calc(var(--bh,0px) + 5px);right:6px;width:min(200px,calc(42% - 12px));padding:5px 8px}#fig>.ev p{display:none}#fig>.ev b{font-size:14px}
+ .bot .ev{padding:4px 8px}.bot .ev b{font-size:14px}.bot .ev p{font-size:11px}
 }
 </style>
 <script>
@@ -390,7 +475,7 @@ const BODY=[
  {k:'lung',n:'폐',d:'쉴 때 회복 속도',base:20,g:1.6,eff:l=>fmt(regenF(l))+'/초'},
  {k:'bone',n:'뼈',d:'다칠 확률이 줄어든다',base:40,g:1.7,eff:l=>(injF(l)*100).toFixed(2)+'%'},
  {k:'hand',n:'손',d:'꾹 누를 때 미는 빠르기',base:60,g:2.2,max:10,eff:l=>(Math.round(rateF(l)*10)/10)+'회/초'},
- {k:'rhythm',r:1,n:'리듬',d:'쉬지 않고 밀면 힘이 쌓인다 (연속 20회에 최대)',base:400,g:2.3,max:10,eff:l=>'최대 +'+Math.round(15*l)+'%',m:'숨과 걸음이 맞아떨어진다. 멈추지 않으면 돌이 가볍다.'},
+ {k:'rhythm',r:1,n:'리듬',d:'쉬지 않고 밀면 힘이 쌓인다 (연속 20회에 최대)',base:400,g:2.3,max:10,eff:l=>'최대 +'+Math.round(25*l)+'%',m:'숨과 걸음이 맞아떨어진다. 멈추지 않으면 돌이 가볍다.'},
  {k:'grit',r:2,n:'오기',d:'체력이 60% 아래로 내려갈수록 점점 세게 민다',base:150,g:2,max:10,eff:l=>'체력 30%에서 ×'+fmt(1+.15*l)+' · 0%에서 ×'+fmt(1+.3*l),m:'쓰러지기 직전에야 힘이 난다.'},
  {k:'will',r:0,n:'의지',d:'체력이 차 있으면 저절로 밀고, 지치면 알아서 쉰다. 오기가 있으면 체력 15%까지 버티고 70%에서 다시 민다',base:800,g:1,max:1,eff:l=>l?'켜짐':'꺼짐',m:'이제 생각하지 않아도 몸이 민다.'},
  {k:'calm',r:0,n:'평정',d:'마음이 아무리 지쳐도 이 아래로는 떨어지지 않는다. 쉬어서 채울 수 있는 마음도 늘어난다',base:40,g:2.2,max:10,eff:l=>'바닥 '+(l*5)+'% · 휴식 '+(60+l*3)+'%',m:'아무리 지쳐도 무너지지 않는 자리가 생겼다.'},
@@ -435,7 +520,7 @@ const CREW=[
 const PARTS=[{k:'armF',t:'팔꿈치가 꺾였다'},{k:'armB',t:'어깨가 빠질 듯하다'},{k:'legF',t:'발목을 삐었다'},{k:'legB',t:'무릎이 시큰하다'},{k:'back',t:'허리가 삐끗했다'}];
 const LINES=['바람이 차다. 돌은 벌써 아래에 있다.','정상은 좁다. 머물 자리가 없다.','내려가는 길은 가볍다. 손이 비어 있으니까.','구름이 발밑에 있다. 그래도 돌을 생각한다.','이번에도 정상이었다. 다음에도 그럴 것이다.','아무도 박수치지 않는다. 그래도 괜찮다.'];
 
-const newState=()=>({ui:{x:null,y:null,op:1,min:false},bgm:true,vol:.6,hap:.2,seen:{},endings:{},ach:{},cards:{},lf:{body:0,tool:0,crew:0,fall:0,t0:0},money:0,total:0,alt:0,best:0,rock:0,summits:0,hp:100,up:{arm:0,leg:0,heart:0,lung:0,bone:0,hand:0,rhythm:0,grit:0,will:0,calm:0,medit:0,smile:0,chisel:0,cairn:0,song:0,barter:0,beacon:0,lever:0,tent:0,boss:0},crew:[0,0,0,0,0,0,0],v:2,ended:false,play:0,allSum:0,pp:0,ppTotal:0,base:0,maxRock:0,rebirths:0,pup:{power:0,income:0,crew:0,start:0,keep:0},autoBuy:true,auto:false,hard:false,snd:true,log:[],flags:{},t:Date.now()});
+const newState=()=>({ui:{x:null,y:null,op:1,min:false},bgm:true,vol:.6,hap:.2,seen:{},endings:{},ach:{},cards:{},lf:{body:0,tool:0,crew:0,fall:0,t0:0},money:0,total:0,alt:0,best:0,rock:0,summits:0,hp:100,up:{arm:0,leg:0,heart:0,lung:0,bone:0,hand:0,rhythm:0,grit:0,will:0,calm:0,medit:0,smile:0,chisel:0,cairn:0,song:0,barter:0,beacon:0,lever:0,tent:0,boss:0},crew:[0,0,0,0,0,0,0],v:2,ended:false,play:0,allSum:0,pp:0,ppTotal:0,base:0,maxRock:0,rebirths:0,pup:{power:0,income:0,crew:0,start:0,keep:0},autoBuy:true,auto:false,hard:false,best:{},snd:true,log:[],flags:{},t:Date.now()});
 const newG=()=>({combo:0,segs:0,time:0,vm:0,lastPush:-9,pt:0,inj:0,injPart:'',mode:'push',fallT:0,target:0,grip:false,manU:0,manPose:'stand',face:1,ph:0,cam:0,off:0,rest:false,shake:0,earn:0,rate:0,rt:0,flAcc:0,flT:0,parts:[],floats:[],sumT:0,amt:1,press:false,ev:null,evT:25,trav:null,flash:0,zoom:0,wx:{k:'clear',t:45,max:45},snow:0,spd:0,abT:0});
 let S=newState(),G=newG();
 
@@ -493,8 +578,10 @@ function sfx(k){if(!S.snd||!audio())return;try{
 let toastT=0;
 const TQ=[];let toastBusy=false;
 function toast(t){if(TQ.length<6)TQ.push(t);if(!toastBusy)nextToast()}
-function nextToast(){const el=$('toast'),t=TQ.shift();if(t==null){toastBusy=false;return}toastBusy=true;el.textContent=t;el.classList.add('show');clearTimeout(toastT);
- toastT=setTimeout(()=>{el.classList.remove('show');setTimeout(nextToast,280)},TQ.length?2300:3600)}
+function nextToast(){const el=$('toast'),t=TQ.shift();if(t==null){toastBusy=false;G.toastH=0;return}toastBusy=true;el.textContent=t;
+ placeToast();
+ el.classList.add('show');G.toastH=el.offsetHeight+8;clearTimeout(toastT);
+ toastT=setTimeout(()=>{el.classList.remove('show');G.toastH=0;setTimeout(nextToast,280)},TQ.length?2300:3600)}
 function addLog(t){S.log.unshift(t);if(S.log.length>40)S.log.length=40;renderLog()}
 function once(f,t){if(S.flags[f])return;S.flags[f]=1;addLog(t);toast(t)}
 function renderLog(){$('log').innerHTML=S.log.map(t=>'<li>'+esc(t)+'</li>').join('')}
@@ -513,8 +600,9 @@ function moveAlt(d){if(!d)return;const sm=summit(),b=S.alt;S.alt=Math.min(sm,Mat
 function push(pf){if(G.mode!=='push')return;
  S.hp-=hpCost(S.up.leg)*(on('night')?.5:1)*(wx('sand')?1.3:1);G.combo=G.time-G.lastPush<.6?Math.min(20,G.combo+1):0;G.lastPush=G.time;
  let p=manPow(S.up.arm)/weight();if(G.inj>0)p*=.5;if(wx('snow'))p*=.7;
- p*=1+G.combo/20*.15*S.up.rhythm;
- if(pf){p*=2;sfx('perfect');G.perfT=.3;addFloat(G.manU,g(G.manU)+100,'완벽',false)}
+ p*=1+G.combo/20*.25*S.up.rhythm;
+ if(pf){G.pst=G.time-(G.lastPf||-9)<1.3?Math.min(4,(G.pst||0)+1):0;G.lastPf=G.time;p*=1.6*(1+.05*G.pst);S.hp+=hpCost(S.up.leg)*.25;G.tutPerf=(G.tutPerf||0)+1;
+  sfx('perfect');G.perfT=.3;addFloat(G.manU,g(G.manU)+100,G.pst?'완벽 ×'+(G.pst+1):'완벽',G.pst>=4)}else G.pst=0;
  p*=gritMul();
  if(on('wind'))p*=2;
  p+=autoV()*.08*S.up.lever;
@@ -532,7 +620,7 @@ function collapse(){S.lf.fall++;addHap(-.09);say(pick(FALL_LINE[tier()]),false);
 function reachSummit(){S.allSum++;addHap(.1);G.flare=1;const bonus=summit()*mpm()*.5*(1+.5*S.up.beacon);S.alt=summit();G.mode='summit';G.sumT=0;G.vm=0;S.money+=bonus;S.total+=bonus;S.summits++;
  addFloat(S.alt*ppm(),g(US)+rockR()*2+30,'정상 +'+fmt(bonus),true);sfx('summit');
  once('sum1','정상이다. 바람이 차다. 그리고 돌이 다시 굴러간다.');
- checkAch('sum',{r:S.rock,wx:G.wx.k,night:on('night'),inj:G.inj>0,hp:Math.max(0,S.hp)/maxHp()});addCard(S.rock);
+ checkAch('sum',{r:S.rock,wx:G.wx.k,night:on('night'),inj:G.inj>0,hp:Math.max(0,S.hp)/maxHp()});addCard(S.rock);recordBest();
  if(S.rock===LAST&&(!S.ended||!S.auto)){S.ended=true;openEnding();return}
  if(S.auto){if(Math.random()<.3)say(pick(SUM_LINE[tier()]),false);toast('정상 '+S.summits+'회째 · 보너스 ₯'+fmt(bonus))}else G.pendModal=bonus}
 function descend(big){G.pendModal=null;$('modal').hidden=true;$('ending').hidden=true;$('endscr').hidden=true;if(G.mode!=='summit')return;
@@ -818,8 +906,10 @@ function draw(dt){
  {const pad=60,lo=Math.min(G.manU-30,ub-r),hi=Math.max(G.manU+30,ub+r),L0=G.cam-(W*ax-pad)/z,R0=G.cam+(W*(1-ax)-pad)/z;
   if(hi-lo<(W-2*pad)/z){if(hi>R0)G.cam+=hi-R0;else if(lo<L0)G.cam-=L0-lo}}
  const camG=g(G.cam);let by=(H*.66+Math.min(r*z,90)*.3)*(1-spk)+(fits?H*.93-US*T*zs*.5:H*.7-(g(camW)-g(ub))*zs)*spk;
+ const bLim=Math.min(H*.92,H-(G.botH||0)-14);
  if(spk){const topW=Math.max(g(ub)+2*r,g(G.manU)+100),botW=Math.min(g(G.manU),g(ub)),tY=by+(camG-topW)*z,bY=by+(camG-botW)*z;
-  if(tY<H*.14)by+=H*.14-tY;else if(bY>H*.92)by-=bY-H*.92}
+  const tLim=Math.max(H*.14,(G.vitB||0)+24);if(tY<tLim)by+=tLim-tY;else if(bY>bLim)by-=bY-bLim}
+ else{const bY=by+(camG-Math.min(g(G.manU),g(ub)))*z;if(bY>bLim)by-=Math.min(bY-bLim,H*.3)}
  ctx.save();if(G.shake)ctx.translate((Math.random()-.5)*G.shake,(Math.random()-.5)*G.shake);
  const bgEvery=RS.ema<20?1:RS.ema<34?2:3,bgNow=!BGC.ok||((G.fc=(G.fc||0)+1)%bgEvery===0),mctx=ctx;
  if(bgNow){ctx=bgc;ctx.setTransform(dpr,0,0,dpr,0,0);ctx.fillStyle=K.paper;ctx.fillRect(0,0,W,H);
@@ -947,7 +1037,7 @@ function draw(dt){
   ctx.fillStyle=K.paper;ctx.strokeStyle=K.ink;ctx.lineWidth=1.6*LW;ctx.beginPath();ctx.ellipse(fx,fyy-5,9,6,0,0,TAU);ctx.fill();ctx.stroke();
   ctx.strokeStyle=K.ink;L([p1,p2],3.6+Math.min(S.up.lever,10)*.22);ctx.strokeStyle=K.paper;L([[p1[0]+(p2[0]-p1[0])*.15,p1[1]+(p2[1]-p1[1])*.15],[p1[0]+(p2[0]-p1[0])*.85,p1[1]+(p2[1]-p1[1])*.85]],.6)}
  const man2=stick(mo);
- if(mp==='push'&&!titleOpen()){const ph=(G.time%BEAT)/BEAT,cx=(man2.hip[0]+man2.sh[0])/2,cy=(man2.hip[1]+man2.sh[1])/2;ctx.strokeStyle=K.ink;ctx.lineWidth=1.2*LW;ctx.globalAlpha=.2+.45*ph;ctx.beginPath();ctx.arc(cx,cy,5+22*(1-ph),0,TAU);ctx.stroke();
+ if(mp==='push'&&!titleOpen()){const ph=(G.time%BEAT)/BEAT,cx=(man2.hip[0]+man2.sh[0])/2,cy=(man2.hip[1]+man2.sh[1])/2;ctx.strokeStyle=K.ink;ctx.lineWidth=1.2*LW;
   if(G.perfT>0){ctx.globalAlpha=G.perfT/.3;ctx.lineWidth=2.6*LW;ctx.beginPath();ctx.arc(cx,cy,8+22*(1-G.perfT/.3),0,TAU);ctx.stroke()}ctx.globalAlpha=1}
  if(mp==='push'&&S.hp<maxHp()*.3){ctx.strokeStyle=K.ink;for(let i=0;i<2;i++){const t=(G.time*1.6+i*.5)%1,x=man2.hd[0]-10-i*4,y=man2.hd[1]-4+t*14;ctx.globalAlpha=1-t;L([[x,y],[x-1,y+4]],1.2)}ctx.globalAlpha=1}
  const txt=(t,x,y,size,c,w)=>{ctx.font=(w||600)+' '+Math.round(size/z)+'px "IBM Plex Sans KR",sans-serif';ctx.lineWidth=4/z;ctx.strokeStyle=K.paper;ctx.strokeText(t,x,y);ctx.fillStyle=c||K.ink;ctx.fillText(t,x,y)};
@@ -991,7 +1081,7 @@ function draw(dt){
   ctx.fillStyle=K.ink;for(let i=0;i<220;i++){const x=((hash(i+11)*W+G.time*(700+hash(i)*300))%W),y=hash(i+13)*H;ctx.fillRect(x,y,1.3,1.3)}ctx.globalAlpha=1}
  if(G.say){G.say.life-=dt;const Lf=G.say.life;if(Lf<=0)G.say=null;else{ctx.globalAlpha=Math.max(0,Math.min(1,Lf/1.2,(7-Lf)*2));ctx.font='700 '+(W<600?15:18)+'px "Nanum Myeongjo",serif';ctx.textAlign='center';
   const maxW=Math.min(W-40,560),ws=G.say.t.split(' '),ls=[];let cur='';for(const w of ws){const tt=cur?cur+' '+w:w;if(ctx.measureText(tt).width>maxW&&cur){ls.push(cur);cur=w}else cur=tt}ls.push(cur);
-  const lh=W<600?22:26,y0=H-64-(ls.length-1)*lh;ls.forEach((ln,i)=>{ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle=K.paper;ctx.strokeText(ln,W/2,y0+i*lh);ctx.fillStyle=K.ink;ctx.fillText(ln,W/2,y0+i*lh)});ctx.globalAlpha=1}}
+  const lh=W<600?22:26,y0=H-(G.botH||60)-(G.toastH||0)-22-(ls.length-1)*lh;ls.forEach((ln,i)=>{ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle=K.paper;ctx.strokeText(ln,W/2,y0+i*lh);ctx.fillStyle=K.ink;ctx.fillText(ln,W/2,y0+i*lh)});ctx.globalAlpha=1}}
  if(G.flash>0){ctx.globalAlpha=Math.min(1,G.flash)*.7;ctx.fillStyle=K.ink;ctx.fillRect(0,0,W,H);ctx.globalAlpha=1}
  ctx.restore();
 }
@@ -1031,7 +1121,7 @@ function refreshShop(){
  setHid($('autoRow'),!S.up.boss);setT($('tBuy'),'십장 자동 구매: '+(S.autoBuy?'켜짐':'꺼짐')+' ('+['','몸','몸·도구','몸·도구·인부'][S.up.boss]+')');
  const gain=rebirthGain(),ngr=nextGainRock();
  if(tab==='soul')setH($('soulStats'),[['쓸 수 있는 깨달음',S.pp+'개'],['모은 깨달음',S.ppTotal+'개 · 모든 수입 +'+Math.round((soulMul()-1)*100)+'%'],['환생',S.rebirths+'회'],['이번 생 수입','₯ '+fmt(lifeEarned())],['지금 환생하면','깨달음 +'+gain],['더 받으려면',mountName(ngr)+'까지 · +'+gainAt(ngr)]].map(([a,b])=>`<dt>${a}</dt><dd>${esc(b)}</dd>`).join(''));
- const tb=document.querySelector('[data-t=soul]'),tl=gain>=1?'환생 +'+gain:'환생';if(tb.textContent!==tl)setT(tb,tl);
+ const tb=document.querySelector('[data-t=soul]'),tl=gain>=1&&!S.freed?'환생 +'+gain:'환생 ✕';if(tb.textContent!==tl)setT(tb,tl);
  const rb=$('reborn');if(Date.now()-rebornArm>3000){setT(rb,gain>=1?'레테의 물을 마신다 · 깨달음 +'+gain:'아직 이르다 · '+mountName(ngr)+'까지 가야 한다');}setD(rb,gain<1);
  if(tab==='soul')for(const p of PERKS){const row=$('pk-'+p.k),l=S.pup[p.k],mx=p.max!=null&&l>=p.max,c=perkCost(p),btn=row.querySelector('.buy');
   setT(row.querySelector('.lv'),p.max===1?'':'Lv '+l);setT(row.querySelector('.ef'),mx?p.eff(l):p.eff(l)+' → '+p.eff(l+1));
@@ -1045,7 +1135,18 @@ function buyCrew(i,force){if(!crewVis(i))return;const n=force||(G.amt==='max'?cr
  S.money-=c;S.crew[i]+=n;S.lf.crew+=n;if(!force)sfx('buy');
  once('crew'+i,i===0?'누군가 옆에 섰다. 아무 말도 하지 않는다.':CREW[i].n+'이(가) 줄 끝에 섰다. 돌이 조금 가벼워졌다.')}
 /* ---------- 마음과 독백 ---------- */
-const BEAT=.6;
+const BEAT=.6,PWIN=.09;
+const BC={c:null,x:null,w:0,h:0,d:1,clear:1};
+function drawBeat(){if(!BC.c){BC.c=$('beatC');BC.x=BC.c.getContext('2d')}const c=BC.c,x=BC.x,b=$('push'),w=b.clientWidth,h=b.clientHeight;if(!w||!h)return;
+ const d=Math.min(2,devicePixelRatio||1);if(w!==BC.w||h!==BC.h||d!==BC.d){BC.w=w;BC.h=h;BC.d=d;c.width=Math.round(w*d);c.height=Math.round(h*d)}
+ const act=G.mode==='push'&&!titleOpen()&&!G.tutHideBeat;x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,w,h);if(!act)return;
+ const L=$('pushL'),cx=L.offsetLeft+L.offsetWidth/2,cy=Math.min(h,b.clientHeight-(parseFloat(getComputedStyle(b).paddingBottom)||0))/2,rT=Math.max(20,L.offsetWidth/2+14),rE=Math.max(cx,w-cx)+6;
+ const ph=(G.time%BEAT)/BEAT,win=PWIN/BEAT,sgn=ph<win?-ph:1-ph,inW=Math.abs(sgn)<win,col=G.press?C.ink:C.paper;x.strokeStyle=col;x.fillStyle=col;
+ x.globalAlpha=inW?.95:.4;x.lineWidth=inW?2.5:1.3;x.beginPath();x.arc(cx,cy,rT,0,TAU);x.stroke();
+ if(sgn>0){const r=rT+(rE-rT)*Math.min(1,sgn/(1-win));x.globalAlpha=.35+.65*(1-Math.min(1,sgn/(1-win)));x.lineWidth=2.4;x.beginPath();x.arc(cx,cy,r,0,TAU);x.stroke()}
+ else{const k=-sgn/win;x.globalAlpha=1-k;x.lineWidth=2.4;x.beginPath();x.arc(cx,cy,Math.max(2,rT*(1-.45*k)),0,TAU);x.stroke()}
+ if(G.perfT>0){x.globalAlpha=G.perfT/.3*.45;x.beginPath();x.arc(cx,cy,rT,0,TAU);x.fill()}
+ x.globalAlpha=1}
 const hapState=h=>h<.25?'체념':h<.5?'견딤':h<.75?'평온':'행복';
 const ARRIVE=[
  '돌이 있다. 왜 하필 나인지는 아무도 말해 주지 않았다.',
@@ -1075,7 +1176,7 @@ const FALL_LINE=[['왜 또.','무릎이 먼저 포기했다.','돌은 기다려 
 const SUM_LINE=[['또 굴러간다. 알고 있었다.','정상은 아무것도 주지 않는다.','이걸 왜 하는지 모르겠다.'],LINES,['굴러가는 돌을 보며 웃었다. 내 돌이니까.','내리막이 기다려진다. 이상한 일이다.','형벌이라 부르던 것을 이제 하루라고 부른다.']];
 const tier=()=>S.hap<.35?0:S.hap<.72?1:2;
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-function say(t,log=true){G.say={t,life:7};if(log)addLog(t)}
+function say(t,log=true){if(!G.tutOn)G.say={t,life:7};if(log)addLog(t)}
 function addHap(v){S.hap=Math.max(.05*S.up.calm,Math.min(1,S.hap+v))}
 function arrive(){const r=S.rock;if(S.seen[r])return;S.seen[r]=1;sfx('event');addHap(.1);say(r<=LAST?ARRIVE[r]:pick(ARRIVE_ISO))}
 
@@ -1136,7 +1237,8 @@ function openModal(bonus){$('mT').textContent=mountName(S.rock);$('mQ').textCont
  $('modal').hidden=false;$('mBig').focus()}
 
 /* ---------- 화면 표시 ---------- */
-function hud(){
+function placeToast(){const el=$('toast'),b=$('bot').getBoundingClientRect();if(b.height>0&&b.top>40&&!document.querySelector('.modal:not([hidden]),.title:not([hidden])')){const v=(innerHeight-b.top+8)+'px';if(el.style.bottom!==v)el.style.bottom=v;el.style.left=(b.left+b.width/2)+'px'}else{el.style.bottom='';el.style.left=''}}
+function hud(){const fw=$('fig').clientWidth,nr=fw>=450&&fw<640;if(nr!==G.narrow){G.narrow=nr;$('fig').classList.toggle('narrow',nr)}const vb=$('vit').offsetTop+$('vit').offsetHeight;if(vb!==G.vitB){G.vitB=vb;$('fig').style.setProperty('--bh',vb+'px')}const bh=$('bot').offsetHeight;if(bh!==G.botH){G.botH=bh;if(toastBusy)placeToast()}if(G.tutOn)tutTick(.1);
  const sm=summit(),mh=maxHp(),av=autoV(),idle=G.time-G.lastPush>.7;
  setT($('money'),fmt(S.money));setT($('rate'),'초당 +'+fmt(G.rate));
  if(G.segs!==segs()){G.segs=segs();const tr=$('altTrack');tr.querySelectorAll('.cp').forEach(e=>e.remove());for(let k=1;k<G.segs;k++){const c=document.createElement('span');c.className='cp';c.style.left=(k/G.segs*100)+'%';tr.appendChild(c)}}
@@ -1144,7 +1246,7 @@ function hud(){
  setT($('hapT'),hapState(S.hap)+' '+Math.round(S.hap*100)+'%');setW($('hapB'),(S.hap*100));
  setT($('mtN'),mountName(S.rock));setT($('mtI'),isekai()?'이세계':S.rock===LAST?'마지막 산':'');
  const W2=WX[G.wx.k];setT($('wxT'),W2.n+(G.wx.k==='clear'?'':G.wx.t>500?' · 그치지 않는다':' · '+Math.ceil(G.wx.t)+'초'));setT($('wxD'),G.wx.k==='clear'?'':W2.d);setW($('altB'),(S.alt/sm*100));
- setT($('hpT'),fmt(Math.max(0,S.hp))+' / '+fmt(mh));setW($('hpB'),Math.max(0,S.hp/mh*100));
+ setT($('hpT'),fmt(Math.max(0,S.hp))+' / '+fmt(mh));setW($('hpB'),Math.max(0,S.hp/mh*100));setW($('hpR'),Math.max(0,S.hp/mh*100));
  $('hpBar').classList.toggle('low',S.hp<mh*.25&&G.mode==='push');
  let st;
  setT($('pushL'),G.mode==='freed'?'돌을 다시 민다':'밀기');setT($('pushS'),G.mode==='freed'?'두 번 누르면 순환이 다시 시작된다':'꾹 누르기 · 스페이스, ↑, W');
@@ -1154,7 +1256,7 @@ function hud(){
  else if(G.mode==='walk')st='돌을 향해 걷는다';
  else if(G.inj>0)st='부상 — 미는 힘이 반으로';
  else if(S.up.will&&G.rest)st='숨을 고르는 중';
- else if(!idle)st=(S.up.grit&&gritMul()>1.05?'오기로 민다 ×'+fmt(gritMul()):S.hp<mh*.25?'한계가 가깝다':'미는 중')+' · 초속 '+fmtLen(Math.max(0,G.spd))+(S.up.rhythm&&G.combo>1?' · 리듬 '+G.combo:'');
+ else if(!idle)st=(S.up.grit&&gritMul()>1.05?'오기로 민다 ×'+fmt(gritMul()):S.hp<mh*.25?'한계가 가깝다':'미는 중')+' · 초속 '+fmtLen(Math.max(0,G.spd))+(S.up.rhythm&&G.combo>1?' · 리듬 '+G.combo:'')+(G.pst&&G.time-G.lastPf<1.3?' · 완벽 연속 '+(G.pst+1):'');
  else if(av>slip())st='쉬는 중 — 인부들이 밀고 있다';
  else if(av>0&&slip()>0)st='쉬는 중 — 인부들이 버티지만 조금씩 밀린다';
  else st=S.alt<=0?'꾹 눌러서 돌을 밀어라':slip()<=0?'쉬는 중 — 돌이 눈에 박혀 움직이지 않는다':'쉬는 중 — 돌이 미끄러진다';
@@ -1169,30 +1271,32 @@ function hud(){
 /* ---------- 입력 ---------- */
 let againArm=0;
 function press(on){if(on&&G.mode==='freed'){if(Date.now()-againArm<3000){againArm=0;pushAgain()}else{againArm=Date.now();toast('한 번 더 누르면 돌을 다시 민다. 순환이 다시 시작된다.')}return}
- if(on){audio();if(!G.press){G.press=true;G.pt=0;const ph=(G.time%BEAT)/BEAT;push(Math.min(ph,1-ph)*BEAT<.09)}}else G.press=false;$('push').classList.toggle('on',G.press)}
+ if(on){audio();if(!G.press){G.press=true;G.pt=0;const ph=(G.time%BEAT)/BEAT;push(Math.min(ph,1-ph)*BEAT<PWIN)}}else G.press=false;$('push').classList.toggle('on',G.press)}
 const grab=()=>{try{window.focus();$('fig').focus({preventScroll:true})}catch(x){}};
 for(const el of[$('push'),$('fig')]){el.addEventListener('pointerdown',e=>{e.preventDefault();grab();press(true)});el.addEventListener('contextmenu',e=>e.preventDefault())}
 addEventListener('pointerup',()=>press(false));addEventListener('pointercancel',()=>press(false));addEventListener('blur',()=>press(false));
 const PK=['Space','Enter','ArrowUp','KeyW'];
-addEventListener('keydown',e=>{if(PK.includes(e.code)){if(e.code==='Enter'&&e.target.closest&&e.target.closest('button'))return;e.preventDefault();if(!$('endscr').hidden)return;if(!$('title').hidden){if(!e.repeat&&e.code!=='ArrowUp'&&document.querySelectorAll('.modal:not([hidden])').length===0)startGame();return}if(!e.repeat&&document.querySelectorAll('.modal:not([hidden])').length===0)press(true)}});
+addEventListener('keydown',e=>{if(e.target&&e.target.closest&&e.target.closest('input,textarea'))return;if(PK.includes(e.code)){if(e.code==='Enter'&&e.target.closest&&e.target.closest('button'))return;e.preventDefault();if(!$('endscr').hidden)return;if(!$('title').hidden){if(!e.repeat&&e.code!=='ArrowUp'&&document.querySelectorAll('.modal:not([hidden])').length===0)startGame();return}if(!e.repeat&&document.querySelectorAll('.modal:not([hidden])').length===0)press(true)}});
 addEventListener('keyup',e=>{if(PK.includes(e.code))press(false)});
 grab();
 let resetArm=0,rebornArm=0;
-document.querySelector('.shop').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
+const shopClick=e=>{const b=e.target.closest('button');if(!b)return;const ds=b.dataset;
  if(ds.b)buyBody(ds.b);
  else if(ds.p)buyPerk(ds.p);
  else if('c' in ds)buyCrew(+ds.c);
  else if(ds.amt){G.amt=ds.amt==='max'?'max':+ds.amt;document.querySelectorAll('[data-amt]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
  else if(ds.t){document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));for(const p of['body','tool','crew','rock','soul'])$('p-'+p).hidden=p!==ds.t;refreshShop()}
+ else if(b.id==='tTut'){$('setm').hidden=true;if(G.mode==='freed'||titleOpen())return;tutStart();return}
  else if(b.id==='tAuto')S.auto=!S.auto;
  else if(b.id==='tSpec')S.spec=S.spec===false;
  else if(b.id==='tSnd')S.snd=!S.snd;
  else if(b.id==='tBgm'){S.bgm=!S.bgm;audio()}
  else if(b.id==='tBuy')S.autoBuy=!S.autoBuy;
  else if(b.id==='reborn'){if(Date.now()-rebornArm<3000){rebornArm=0;rebirth()}else if(rebirthGain()>=1){rebornArm=Date.now();b.textContent='정말 모두 잊는가? 3초 안에 한 번 더'}}
- else if(b.id==='reset'){if(Date.now()-resetArm<3000){try{localStorage.removeItem(KEY)}catch(x){}const keep={ach:S.ach,cards:S.cards,ui:S.ui,snd:S.snd,bgm:S.bgm,vol:S.vol,hard:S.hard};S=newState();Object.assign(S,keep);G=newG();G.manU=pushU();addLog('돌이 있다. 산이 있다. 그리고 당신이 있다.');b.textContent='처음부터 다시';resetArm=0}
+ else if(b.id==='reset'){if(Date.now()-resetArm<3000){try{localStorage.removeItem(KEY)}catch(x){}const keep={best:S.best,nick:S.nick,tut:S.tut,ach:S.ach,cards:S.cards,ui:S.ui,snd:S.snd,bgm:S.bgm,vol:S.vol,hard:S.hard};S=newState();Object.assign(S,keep);G=newG();G.manU=pushU();addLog('돌이 있다. 산이 있다. 그리고 당신이 있다.');b.textContent='처음부터 다시';resetArm=0}
   else{resetArm=Date.now();b.textContent='정말 처음부터? 3초 안에 한 번 더';setTimeout(()=>{b.textContent='처음부터 다시'},3000)}}
- refreshShop()});
+ refreshShop()};
+document.querySelector('.shop').addEventListener('click',shopClick);$('setm').addEventListener('click',shopClick);
 $('evBtn').addEventListener('pointerdown',e=>e.stopPropagation());$('evBtn').addEventListener('click',buyMeal);
 for(const k of['happy','crew','let','go','wall'])$('e-'+k).addEventListener('click',()=>chooseEnd(k));$('esGo').addEventListener('click',closeEnd);
 $('mSame').addEventListener('click',()=>descend(false));
@@ -1310,22 +1414,100 @@ async function saveCard(){const cv=document.createElement('canvas');drawCard(cv,
  catch(e){msg(e&&e.code==='declined'?'저장을 취소했다.':e&&e.code==='rate_limited'?'잠시 뒤에 다시 눌러 주세요.':'이 화면에서는 저장할 수 없다. 브라우저에서 열어 저장해 주세요.')}}
 
 /* ---------- 창 열고 닫기 ---------- */
-const openPanel=id=>{if(id==='guide')renderGuide();if(id==='achm')renderAch();if(id==='album')renderAlbum();$(id).hidden=false;const f=$(id).querySelector('button');if(f)f.focus()};
+const openPanel=id=>{if(id==='rankm')rankOpen();if(id==='guide')renderGuide();if(id==='achm')renderAch();if(id==='album')renderAlbum();$(id).hidden=false;const f=$(id).querySelector('button');if(f)f.focus()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-close]');if(b)$(b.dataset.close).hidden=true;const o=e.target.closest('[data-open]');if(o)openPanel(o.dataset.open)});
-addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of['postcard','album','achm','guide'])if(!$(id).hidden){$(id).hidden=true;break}});
+addEventListener('keydown',e=>{if(e.key!=='Escape')return;for(const id of['postcard','album','achm','guide','rankm','setm'])if(!$(id).hidden){$(id).hidden=true;break}});
 $('pcSave').addEventListener('click',saveCard);
 $('vol').addEventListener('input',e=>{S.vol=(+e.target.value)/100;audio();$('volT').textContent=e.target.value+'%'});$('vol').addEventListener('change',save);
 
 /* ---------- 시작 화면 ---------- */
 let newArm=0;
 const titleOpen=()=>!$('title').hidden;
-function startGame(){audio();$('title').hidden=true;arrive();G.lastPush=G.time;grab();sfx('buy')}
+function startGame(){audio();$('title').hidden=true;if(!S.tut&&S.total===0&&S.rock===0&&S.alt===0&&!S.rebirths)tutStart();else arrive();G.lastPush=G.time;grab();sfx('buy')}
+/* ---------- 랭킹 (파이어베이스) ---------- */
+const FB={cfg:{apiKey:'AIzaSyAONJzOg6EOpCJEZJoRbmknIDyRs7pEVEA',authDomain:'the-myth-of-sisyphus-411aa.firebaseapp.com',projectId:'the-myth-of-sisyphus-411aa',storageBucket:'the-myth-of-sisyphus-411aa.firebasestorage.app',messagingSenderId:'760556690351',appId:'1:760556690351:web:161ee0813d603b494b6d5a'},
+ V:'10.12.2',st:'idle',err:'',p:null,uid:null,db:null,F:null};
+const PAGES_URL='https://luie-10.github.io/The-Myth-of-Sisyphus/';
+const RB={everest:{n:'에베레스트 · 보통',d:'처음 시작해서 에베레스트 정상에 처음 서기까지 걸린 플레이 시간. 짧을수록 위.',asc:true},
+ everest_hard:{n:'에베레스트 · 어려움',d:'어려움으로 시작해서 에베레스트 정상에 처음 서기까지 걸린 플레이 시간. 짧을수록 위.',asc:true},
+ isekai:{n:'이세계',d:'에베레스트 너머 이세계에서 몇 번째 산의 정상까지 올랐는가. 같으면 먼저 오른 사람이 위.',asc:false}};
+let rkTab='everest';
+const fmtDur=t=>{t=Math.round(t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),sec=t%60;return h?h+'시간 '+String(m).padStart(2,'0')+'분':m+'분 '+String(sec).padStart(2,'0')+'초'};
+const rkVal=(b,d)=>b==='isekai'?d.score+'번째 산 · '+mountName(LAST+d.score):fmtDur(d.score);
+function fbInit(){if(FB.p)return FB.p;FB.st='loading';
+ const to=(ms,what)=>new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout:'+what)),ms));
+ FB.p=(async()=>{try{const base='https://www.gstatic.com/firebasejs/'+FB.V+'/';
+   const [A,Au,F]=await Promise.race([Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]),to(10000,'sdk')]);
+   const app=A.initializeApp(FB.cfg),auth=Au.getAuth(app);const cr=await Promise.race([Au.signInAnonymously(auth),to(10000,'auth')]);
+   FB.uid=cr.user.uid;FB.db=F.getFirestore(app);FB.F=F;FB.st='ready';return true}
+  catch(e){FB.st='error';FB.err=String(e&&(e.code||e.message)||e);FB.p=null;return false}})();return FB.p}
+function fbWhy(){const e=FB.err||'';
+ if(/operation-not-allowed|admin-restricted/.test(e))return '랭킹 서버에서 익명 로그인이 꺼져 있다. (파이어베이스 콘솔 → Authentication → 익명 사용 설정)';
+ if(/permission-denied/.test(e))return '랭킹 서버가 기록을 거절했다. 보안 규칙을 확인해야 한다.';
+ if(/unauthorized-domain/.test(e))return '이 주소는 랭킹 서버에 등록되지 않았다. (Authentication → 설정 → 승인된 도메인)';
+ if(!/github\.io$|^localhost$|^127\.0\.0\.1$|^$/.test(location.hostname))return '이 화면에서는 랭킹 서버에 접속할 수 없다. GitHub 버전에서 열면 랭킹이 보인다.';
+ if(/timeout|Failed to fetch|import|network|unavailable/i.test(e))return '랭킹 서버에 닿지 않는다. 인터넷 연결을 확인하고 다시 열어 보라.';
+ return '랭킹을 불러오지 못했다 ('+e.slice(0,60)+').'}
+function recordBest(){if(!S.best)S.best={};const t=Math.round(S.play);let nb=null;
+ if(S.rock===LAST){const b=S.hard?'everest_hard':'everest';if(!S.best[b]||t<S.best[b]){S.best[b]=t;nb=b}}
+ else if(S.rock>LAST){const m=S.rock-LAST;if(!(S.best.isekai>=m)){S.best.isekai=m;S.best.isekaiPlay=t;nb='isekai'}}
+ if(!nb)return;save();
+ if(S.nick)rankSubmit(nb).then(ok=>{if(ok)toast('랭킹에 기록을 올렸다 · '+RB[nb].n)});
+ else if(nb!=='isekai'||S.best.isekai===1)toast('새 기록! 랭킹 창에서 이름을 정하면 올라간다.')}
+async function rankSubmit(b){const sc=S.best[b];if(!sc||!S.nick)return false;if(!await fbInit())return false;
+ const F=FB.F,ref=F.doc(FB.db,'boards',b,'scores',FB.uid),play=b==='isekai'?Math.round(S.best.isekaiPlay||S.play):sc;
+ try{const cur=await F.getDoc(ref);if(cur.exists()){const d=cur.data(),better=RB[b].asc?sc<d.score:sc>d.score;if(!better&&d.name===S.nick)return true;if(!better&&sc!==d.score)return true}
+  await F.setDoc(ref,{name:S.nick,score:sc,play,at:F.serverTimestamp(),v:1});return true}
+ catch(e){FB.err=String(e&&(e.code||e.message)||e);return false}}
+function rankOpen(){$('rkNick').value=S.nick||'';rankTab(rkTab);rankLoad()}
+function rankTab(b){rkTab=b;for(const t of document.querySelectorAll('[data-rb]'))t.setAttribute('aria-selected',String(t.dataset.rb===b));setT($('rkDesc'),RB[b].d)}
+async function rankLoad(){const b=rkTab,L=$('rkList');setT($('rkSt'),'불러오는 중…');setT($('rkMe'),'');
+ if(!await fbInit()){setT($('rkSt'),fbWhy());L.innerHTML='';const li=document.createElement('li');li.className='empty';
+  if(!/github\.io$/.test(location.hostname)){const a=document.createElement('a');a.href=PAGES_URL;a.textContent='GitHub 버전 열기';a.target='_blank';a.rel='noopener';li.append(a)}else li.textContent='다시 열면 다시 시도한다.';L.append(li);return}
+ const F=FB.F;try{const q=F.query(F.collection(FB.db,'boards',b,'scores'),F.orderBy('score',RB[b].asc?'asc':'desc'),F.limit(50));
+  const snap=await F.getDocs(q);if(b!==rkTab)return;L.innerHTML='';let i=0,mine=-1;const ts=d=>{const a=d.data().at;return a&&a.toMillis?a.toMillis():0};
+  const docs=[];snap.forEach(d=>docs.push(d));docs.sort((x,y)=>(RB[b].asc?x.data().score-y.data().score:y.data().score-x.data().score)||ts(x)-ts(y));
+  docs.forEach(d=>{i++;const v=d.data(),li=document.createElement('li');if(d.id===FB.uid){li.className='me';mine=i}
+   const n=document.createElement('span');n.className='n';n.textContent=i;const nm=document.createElement('b');nm.textContent=String(v.name||'?').slice(0,12);const vv=document.createElement('span');vv.className='v';vv.textContent=rkVal(b,v);li.append(n,nm,vv);L.append(li)});
+  if(!i){const li=document.createElement('li');li.className='empty';li.textContent='아직 아무도 오르지 않았다. 첫 이름이 되어라.';L.append(li)}
+  setT($('rkSt'),S.nick?'이름: '+S.nick:'이름을 정하면 내 기록이 올라간다.');
+  const my=S.best[b];
+  if(!my)setT($('rkMe'),'내 기록: 아직 없다.');
+  else if(mine>0)setT($('rkMe'),'내 기록: '+rkVal(b,{score:my})+' · '+mine+'위');
+  else{let rank='';try{const c=await F.getCountFromServer(F.query(F.collection(FB.db,'boards',b,'scores'),F.where('score',RB[b].asc?'<':'>',my)));rank=' · '+(c.data().count+1)+'위'}catch(e){}
+   setT($('rkMe'),'내 기록: '+rkVal(b,{score:my})+rank+(S.nick?'':' (아직 올리지 않음)'))}}
+ catch(e){FB.err=String(e&&(e.code||e.message)||e);setT($('rkSt'),fbWhy())}}
+$('rkForm').addEventListener('submit',async e=>{e.preventDefault();const v=$('rkNick').value.replace(/[\u0000-\u001f<>]/g,'').trim().slice(0,12);if(!v){$('rkNick').focus();return}
+ S.nick=v;save();setT($('rkSt'),'올리는 중…');let ok=true;for(const b of Object.keys(RB))if(S.best[b])ok=(await rankSubmit(b))&&ok;
+ if(!ok&&FB.st!=='ready'){setT($('rkSt'),fbWhy());return}toast(ok?'이름을 정했다 · '+v:'일부 기록을 올리지 못했다');rankLoad()});
+for(const t of document.querySelectorAll('[data-rb]'))t.addEventListener('click',()=>{rankTab(t.dataset.rb);rankLoad()});
+/* ---------- 튜토리얼 ---------- */
+const TUT=[
+ {t:'꾹 눌러서 돌을 밀어라. 화면이나 아래 밀기 버튼을 누르고 있으면 (스페이스도 된다) 계속 민다.',hi:'push',done:()=>S.alt>=1.2},
+ {t:'위의 체력이 줄어든다. 바닥나면 쓰러지고 돌이 굴러 내려간다. 손을 떼면 쉬면서 체력이 다시 찬다. 잠깐 쉬어 보라.',hi:'hpBar',done:()=>(G.tutRest||0)>1.6},
+ {t:'아래 밀기 버튼에서 하얀 원이 가장자리에서 가운데로 모여든다. 가운데 원과 겹치는 순간 톡, 톡 한 번씩 눌러라. "완벽"이 뜨면 1.6배로 밀고 체력이 조금 덜 든다. 이어서 맞추면 더 세진다.',hi:null,done:()=>(G.tutPerf||0)>=2,skip:18},
+ {t:'위의 마음은 밀수록 조금씩 꺼지고, 오래 쉬거나 정상에 서면 차오른다. 마음이 밝을수록 힘과 수입이 오른다.',hi:'hapBar',skip:0},
+ {t:'돌을 밀어 올린 만큼 돈이 들어온다. 그 돈으로 몸을 강화하라. 팔이 강해지면 한 번에 더 멀리 민다.',hi:'b-arm',done:()=>S.up.arm>=1,skip:12},
+ {t:'정상까지 밀어 올리면 다음 산이 열린다. 막히면 위의 안내를, 소리와 화면은 설정을 열어 보라. 이제 혼자 오른다.',hi:'mGuide',skip:0,last:1}];
+function tutStart(){G.tutOn=1;G.tutI=-1;G.tutRest=0;G.tutPerf=0;$('coach').hidden=false;tutGo(0)}
+function tutHi(id){document.querySelectorAll('.tut-hi').forEach(e=>e.classList.remove('tut-hi'));if(id&&$(id))$(id).classList.add('tut-hi')}
+function tutGo(i){if(i>=TUT.length)return tutEnd();G.tutI=i;G.tutT=0;const st=TUT[i];setT($('coachN'),'처음 오르는 법 · '+(i+1)+' / '+TUT.length);setT($('coachT'),st.t);
+ setT($('coachNext'),st.last?'알겠다':'다음');setHid($('coachNext'),!(st.skip===0));tutHi(st.hi);
+ if(st.hi==='b-arm'){const tb=document.querySelector('[data-t=body]');if(tb.getAttribute('aria-selected')!=='true')tb.click();const r=$('b-arm');if(r)r.scrollIntoView({block:'nearest'})}
+ if(i===0)G.tutRest=0;if(i===2)G.tutPerf=0;sfx('event')}
+function tutEnd(){G.tutOn=0;S.tut=1;$('coach').hidden=true;tutHi(null);save();setTimeout(arrive,400)}
+function tutTick(dt){if(!G.tutOn)return;const st=TUT[G.tutI];G.tutT+=dt;
+ if(G.tutI===1&&G.mode==='push'&&!G.press)G.tutRest+=dt;
+ if(st.done&&st.done()){tutGo(G.tutI+1);return}
+ if(st.skip&&G.tutT>st.skip)setHid($('coachNext'),false)}
+$('coachNext').addEventListener('click',()=>{tutGo(G.tutI+1);grab()});
+$('coachSkip').addEventListener('click',()=>{tutEnd();grab()});
 const hadSave=()=>S.total>0||S.rock>0||S.ppTotal>0;
 function renderTitle(had){$('tAgain').hidden=!S.freed;$('tGo').textContent=S.freed?'돌 곁에 머문다':had?(S.hard?'이어하기 (어려움)':'이어하기'):'시작하기';$('tNew').hidden=!had;
  $('tInfo').textContent=S.freed?'순환을 끝냈다 · 어려움 · 에베레스트 · 엔딩 '+endCount()+'/'+endTotal()+' · 업적 '+achCount()+'/'+ACH.length:had?(S.hard?'어려움 · ':'')+(isekai()?'이세계 · ':'')+mountName(S.rock)+' · 깨달음 '+S.ppTotal+' · 업적 '+achCount()+'/'+ACH.length+' · 엽서 '+cardCount()+'장':'뒷동산에서 시작한다. 돌은 이미 거기 있다.'}
 $('tGo').addEventListener('click',startGame);
 $('tAgain').addEventListener('click',()=>{startGame();pushAgain()});
-function freshStart(hard){const keep={ach:S.ach,cards:S.cards,snd:S.snd,bgm:S.bgm,vol:S.vol,ui:S.ui,endings:S.endings,seen:S.seen};S=newState();Object.assign(S,keep);S.hard=!!hard;G=newG();G.manU=pushU();
+function freshStart(hard){const keep={best:S.best,nick:S.nick,tut:S.tut,ach:S.ach,cards:S.cards,snd:S.snd,bgm:S.bgm,vol:S.vol,ui:S.ui,endings:S.endings,seen:S.seen};S=newState();Object.assign(S,keep);S.hard=!!hard;G=newG();G.manU=pushU();
   addLog(hard?'돌이 유난히 무겁다. 산은 더 가파르다. 그래도 당신이 있다.':'돌이 있다. 산이 있다. 그리고 당신이 있다.');save();refreshShop();renderTitle(false);startGame()}
 let hardArm=0;
 $('tNew').addEventListener('click',()=>{const b=$('tNew');if(Date.now()-newArm<3000){newArm=0;freshStart(false)}
@@ -1342,8 +1524,8 @@ const GUIDE=[
   now:()=>'지금 '+fmt(Math.max(0,S.hp))+' / '+fmt(maxHp())+' · 한 번 밀 때 −'+fmt(hpCost(S.up.leg))+' · 쉬면 초당 +'+fmt(regenF(S.up.lung))+(S.up.grit?' · 오기 ×'+fmt(gritMul()):'')},
  {id:'hap',n:'마음',b:'<p>시시포스의 마음이다. <b>체념 → 견딤 → 평온 → 행복</b> 순으로 밝아지고, 얼굴의 입꼬리도 따라 움직인다.</p><p><b>오르는 때:</b> 2.5초 넘게 손을 떼고 쉴 때(60%까지), 쓰러졌다가 다시 일어날 때, 정상에 오를 때, 굴러 내려가는 돌을 지켜볼 때, 처음 닿는 산, 긴 밤.</p><p><b>내리는 때:</b> 쉬지 않고 계속 밀 때, 쓰러질 때, 다칠 때.</p><p>몸 탭의 <b>평정</b>(마음의 바닥), <b>명상</b>(저절로 차오름), <b>미소</b>(마음의 효과 증폭)로 마음을 키울 수 있다. 평정과 명상을 올리면 따로 신경 쓰지 않아도 마음이 높게 유지된다.</p><p>마음이 밝을수록 미는 힘이 최대 40%, 수입이 최대 20% 오르고, 미소를 올리면 더 커진다. 에베레스트에서 마음이 75% 이상이면 "웃으며 다시 민다" 엔딩을 고를 수 있다.</p>',
   now:()=>'지금 '+hapState(S.hap)+' '+pct(S.hap)+' · 미는 힘 ×'+fmt(1+hapPowK()*S.hap)+' · 수입 ×'+fmt(1+hapIncK()*S.hap)+(S.up.calm?' · 바닥 '+S.up.calm*5+'%':'')},
- {id:'rhythm',n:'리듬',b:'<p>밀 때 스틱맨 가슴 앞에 고리가 0.6초마다 조여든다. 고리가 닫히는 순간에 맞춰 <b>한 번씩 눌렀다 떼면</b> "완벽"이 뜨고, 그 한 번은 두 배로 민다.</p><p>꾹 누르고 있을 때와 의지로 자동으로 밀 때는 적용되지 않는다. 손으로 박자를 맞추는 사람에게 주는 보너스다.</p><p>업그레이드 <b>리듬</b>은 따로다. 쉬지 않고 이어서 밀수록 쌓이는 힘이다.</p>',
-  now:()=>'리듬 업그레이드 Lv '+S.up.rhythm+(S.up.rhythm?' · 연속 20회에 +'+Math.round(15*S.up.rhythm)+'%':'')},
+ {id:'rhythm',n:'리듬',b:'<p>밀 때 아래 <b>밀기 버튼</b>에서 하얀 원이 0.6초마다 가장자리에서 가운데로 모여든다. 원이 가운데 작은 원과 겹치는 순간에 맞춰 <b>한 번씩 눌렀다 떼면</b> "완벽"이 뜨고, 그 한 번은 <b>1.6배</b>로 민다. 완벽이 뜨면 그 한 번에 쓴 체력의 4분의 1을 돌려받는다.</p><p>완벽을 끊기지 않고 이어 가면 <b>완벽 연속</b>이 쌓여 한 번마다 5%씩 더 세진다 (4연속까지, 최대 약 1.9배). 박자를 놓치면 연속은 끊긴다.</p><p>꾹 누르고만 있으면 완벽은 나오지 않는다. 대신 리듬 업그레이드가 있으면 쉬지 않고 민 횟수만큼 힘이 쌓여서, 연속 20회에 레벨당 +25%가 된다.</p>',
+  now:()=>'리듬 업그레이드 Lv '+S.up.rhythm+(S.up.rhythm?' · 연속 20회에 +'+Math.round(25*S.up.rhythm)+'%':'')+(G.pst?' · 지금 완벽 연속 '+(G.pst+1):'')},
  {id:'weather',n:'날씨',b:'<p>맑은 날이 이어지다가 비·눈·모래바람이 온다. 높은 산일수록 눈이 잦고, 에베레스트에는 눈이 그치지 않는다.</p><p><b>비</b> 쉴 때 미끄럼 ×3, 회복 ×1.5 · <b>눈</b> 돌이 눈에 박혀 미끄러지지 않지만 미는 힘 ×0.7 · <b>모래바람</b> 체력 소모 ×1.3, 부상 ×2, 대신 수입 ×1.5</p>',
   now:()=>'지금 '+WX[G.wx.k].n+(G.wx.k==='clear'?'':' — '+WX[G.wx.k].d)},
  {id:'event',n:'이벤트',b:'<p>30~75초마다 산에서 일이 생긴다. <b>순풍</b> 미는 힘 ×2 · <b>금맥</b> 수입 ×3 · <b>나그네</b> 동전을 던져 준다 · <b>새참</b> 돈을 내면 인부 힘 ×2 · <b>긴 밤</b> 체력 소모 절반, 화면이 뒤집힌다.</p><p>진행 중인 이벤트는 화면 오른쪽 위에 남은 시간과 함께 뜬다.</p>',
@@ -1369,6 +1551,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-gs]');if(b
 
 /* ---------- 상태창: 옮기기 · 밝기 · 접기 ---------- */
 const OPS=[1,.75,.5,.25];
+const mqN=matchMedia('(max-width:700px)');
+function placeEv(){const ev=$('ev');if(mqN.matches){if(ev.parentNode!==$('bot'))$('bot').insertBefore(ev,$('st'))}else if(ev.parentNode!==$('fig'))$('fig').insertBefore(ev,$('bot'))}
+try{mqN.addEventListener('change',placeEv)}catch(e){mqN.addListener(placeEv)}
 function applyHud(){const h=$('hud'),u=S.ui;h.style.opacity=u.op;h.classList.toggle('min',!!u.min);
  $('hudOp').textContent='밝기 '+pct(u.op);$('hudMin').textContent=u.min?'펼치기':'접기';
  if(u.x!=null){const f=$('fig').getBoundingClientRect(),w=h.offsetWidth,hh=h.offsetHeight;
@@ -1384,7 +1569,8 @@ function applyHud(){const h=$('hud'),u=S.ui;h.style.opacity=u.op;h.classList.tog
  $('hud').addEventListener('pointerdown',e=>e.stopPropagation());
  $('hudOp').addEventListener('click',()=>{const i=OPS.indexOf(S.ui.op);S.ui.op=OPS[(i+1)%OPS.length];applyHud();save()});
  $('hudMin').addEventListener('click',()=>{S.ui.min=!S.ui.min;applyHud();save()});
- for(const el of document.querySelectorAll('#hud [data-g]'))el.addEventListener('click',()=>openGuide(el.dataset.g));
+ placeEv();$('vit').addEventListener('pointerdown',e=>e.stopPropagation());$('coach').addEventListener('pointerdown',e=>e.stopPropagation());
+ for(const el of document.querySelectorAll('#hud [data-g],#vit [data-g]'))el.addEventListener('click',()=>openGuide(el.dataset.g));
  addEventListener('resize',applyHud)}
 
 /* ---------- 시작 ---------- */
@@ -1392,6 +1578,7 @@ function offline(ms){const sec=Math.min(ms/1000,(8+2*S.up.tent)*3600),av=autoV()
  toast('자리를 비운 '+Math.round(sec/60)+'분 동안 인부들이 ₯'+fmt(gain)+'을 벌었다.')}
 buildShop();
 const had=load();
+if(!S.best)S.best={};if(S.maxRock>LAST&&!(S.best.isekai>=S.maxRock-LAST)){S.best.isekai=S.maxRock-LAST;S.best.isekaiPlay=Math.max(2400,Math.round(S.play))}
 if(S.freed){S.alt=summit();G.mode='freed'}
 if(!had)addLog('돌이 있다. 산이 있다. 그리고 당신이 있다.');
 S.alt=Math.min(S.alt,summit()*.999);S.hp=Math.min(Math.max(S.hp,maxHp()*.35),maxHp());
@@ -1404,7 +1591,7 @@ function frame(t){const now=Date.now(),gap=now-lastWall;lastWall=now;if(gap>5000
  if(fd>0&&fd<250)RS.ema+=(fd-RS.ema)*.05;RS.t+=dt;
  if(RS.t>2){RS.t=0;if(RS.ema>26&&RS.s>.75){RS.s=Math.max(.75,RS.s-.25);RS.down=t;resize()}else if(RS.ema<17&&RS.s<RS.max&&t-RS.down>15000){RS.s=Math.min(RS.max,RS.s+.25);resize()}}
  if(!titleOpen())update(dt);else{G.time+=dt;G.ph+=dt*1.2}achT+=dt;if(achT>1){achT=0;checkAch('tick')}ambT+=dt;if(ambT>.25){ambT=0;ambience()}hudT+=dt;if(hudT>.1){hudT=0;hud()}saveT+=dt;if(saveT>5){saveT=0;save()}colT+=dt;if(colT>1){colT=0;readColors()}
- const t0=performance.now();draw(dt);Q.ms+=(performance.now()-t0-Q.ms)*.05;
+ const t0=performance.now();draw(dt);drawBeat();Q.ms+=(performance.now()-t0-Q.ms)*.05;
  if(Q.ms>11&&Q.q>.35){Q.q=Math.max(.35,Q.q*.7);Q.ms=8}else if(Q.ms<4&&Q.q<1){Q.q=Math.min(1,Q.q*1.1)}
  DET=Math.round(16+32*Q.q);MASSMAX=Math.round(400+1000*Q.q);
  requestAnimationFrame(frame)}

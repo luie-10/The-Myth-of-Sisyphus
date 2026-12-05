@@ -1,0 +1,43 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // 랭킹: boards/{everest|everest_hard|isekai}/scores/{익명 로그인 uid}
+    match /boards/{board}/scores/{uid} {
+      allow read: if board in ['everest', 'everest_hard', 'isekai'];
+      // 자기 칸만, 처음 한 번
+      allow create: if isOwner(uid) && validEntry(board);
+      // 자기 칸만, 기록이 같거나 좋아질 때, 20초에 한 번
+      allow update: if isOwner(uid) && validEntry(board) && notWorse(board)
+                    && request.time > resource.data.at + duration.value(20, 's');
+      allow delete: if false;
+    }
+
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validEntry(board) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name', 'score', 'play', 'at', 'v'])
+        && d.keys().hasAll(['name', 'score', 'play', 'at', 'v'])
+        && d.name is string && d.name.size() >= 1 && d.name.size() <= 12
+        && d.score is int && d.play is int && d.v is int
+        && d.at == request.time
+        && d.play >= 0 && d.play < 31536000
+        && (
+          // 에베레스트: 점수 = 걸린 시간(초). 너무 짧은 기록은 거절
+          (board == 'everest' && d.score == d.play && d.score >= 900)
+          || (board == 'everest_hard' && d.score == d.play && d.score >= 1500)
+          // 이세계: 몇 번째 산. 플레이 40분 미만이면 거절
+          || (board == 'isekai' && d.score >= 1 && d.score <= 100000 && d.play >= 2400)
+        );
+    }
+
+    function notWorse(board) {
+      let n = request.resource.data.score;
+      let o = resource.data.score;
+      return (board == 'isekai' && n >= o) || (board != 'isekai' && n <= o);
+    }
+  }
+}
